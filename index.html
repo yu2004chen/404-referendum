@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404｜公投是你事！</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="shared/theme.css">
+<style>
+/* 議題切換 */
+.hero .case{margin-bottom:28px;flex-wrap:wrap}
+.show2{min-width:0}
+.top{position:sticky;top:0;z-index:40;background:rgba(255,254,250,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:12px;padding-bottom:12px}
+.case{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.num{width:44px;height:44px;border-radius:10px;background:var(--ink);color:var(--butter);display:grid;place-items:center;font-weight:900}
+.case select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D4438' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;border:2px solid var(--line);border-radius:99px;padding:4px 40px 4px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.status{padding:4px 14px;border-radius:99px;background:var(--butter);font-weight:700}
+.top nav{display:flex;gap:4px}
+.top nav a{padding:6px 16px;border-radius:99px;text-decoration:none;font-weight:700;white-space:nowrap;color:var(--ink-soft);transition:background .2s}
+.top nav a:hover{background:var(--butter)}
+.top nav a[aria-current]{background:var(--ink);color:var(--paper)}
+/* 上半：網站名稱＋議題｜主視覺 */
+.hero{min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:56px;padding-bottom:72px}
+.title{display:inline-block}
+.crew{display:flex;width:min-content;min-width:100%;margin-bottom:-6px}
+.crew span{flex:1;display:grid;place-items:center}
+.crew .px{width:126px;animation:hop .7s var(--ease) both}
+.crew span:nth-child(2) .px{animation-delay:.12s}.crew span:nth-child(3) .px{animation-delay:.24s}
+@keyframes hop{0%{transform:translateY(-60px);opacity:0}60%{transform:none;opacity:1}78%{transform:translateY(-12px)}}
+.slogan{font-size:clamp(28px,3vw,40px);font-weight:900;margin-top:12px}
+h1{font-size:clamp(92px,11.6vw,168px);line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.mission{margin-top:28px;font-size:24px;line-height:1.6;max-width:22em;text-wrap:pretty}
+.issue{margin-top:32px;padding:22px 26px;border-radius:24px;background:var(--butter)}
+.issue small{display:block;font-size:20px;color:var(--ink-soft)}
+.issue p{font-size:24px;font-weight:700;line-height:1.5;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.show{display:flex;gap:14px;height:clamp(380px,60vh,580px)}
+.panel{position:relative;flex:1 1 0;min-width:0;border-radius:28px;overflow:hidden;text-decoration:none;transition:flex-grow .6s var(--ease)}
+.panel:hover,.panel:focus-visible{flex-grow:1.9}
+.scene{position:absolute;inset:0;background-position:center;background-size:cover;display:grid;place-items:center}
+.agree{--c:var(--blue);--f:var(--blue);--t:var(--blue-tint)}
+.disagree{--c:var(--brick);--f:var(--brick);--t:var(--brick-tint)}
+.abstain{--c:var(--mustard);--f:var(--mustard-fill);--t:var(--mustard-tint)}
+.scene{background-color:var(--t)}
+.scene .px{width:92%;max-width:270px}
+.pill{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:4px 18px;border-radius:99px;background:rgba(255,254,250,.82);backdrop-filter:blur(12px);font-weight:700;white-space:nowrap}
+/* 下半：三扇門 */
+.play{padding:96px 0 120px}
+.play h2{font-size:clamp(34px,4.2vw,56px);text-align:center}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1120px;margin:64px auto 0}
+.stage{position:relative;perspective:1400px;padding-bottom:112px;scroll-margin-top:110px}
+.door{position:relative;display:block;width:100%;aspect-ratio:618/1010;padding:0;border:0;background:var(--t);border-radius:999px 999px 20px 20px;cursor:pointer;text-align:left}
+.inside,.leaf{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.inside .scene{transform:scale(1.12);transition:transform 1s var(--ease)}
+.reveal{position:absolute;left:14px;right:14px;bottom:14px;padding:18px 20px;border-radius:16px;background:rgba(255,254,250,.95);opacity:0;transform:translateY(20px);transition:.45s var(--ease)}
+.reveal strong{display:block;font-size:22px;color:var(--c);line-height:1.35;margin-bottom:6px}
+.reveal span{display:block;line-height:1.55}
+.leaf{background:var(--f);transform-origin:left center;backface-visibility:hidden;transition:transform .8s var(--ease),visibility 0s;color:var(--paper)}
+.abstain .leaf{color:var(--ink)}
+.inset{position:absolute;inset:22px 22px 22px;border:3px solid currentColor;border-radius:999px 999px 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mark{font-size:72px;line-height:1.1;font-weight:900}
+.name{font-size:40px;font-weight:900;line-height:1.2}
+.hint{font-size:20px}
+.knob{position:absolute;right:40px;top:58%;width:16px;height:16px;background:var(--butter);box-shadow:0 16px 0 var(--butter)}
+.abstain .knob{background:var(--ink);box-shadow:0 16px 0 var(--ink)}
+.door:hover .leaf{transform:rotateY(-14deg)}
+.door[aria-expanded=true] .leaf{transform:rotateY(-100deg);visibility:hidden;transition:transform .8s var(--ease),visibility 0s .8s}
+.door[aria-expanded=true] .scene{transform:none}
+.door[aria-expanded=true] .reveal{opacity:1;transform:none;transition-delay:.35s}
+.guard{position:absolute;left:50%;bottom:0;width:130px;margin-left:-65px;pointer-events:none}
+.stage.open .guard{animation:jump .5s var(--ease)}
+@keyframes jump{40%{transform:translateY(-16px)}}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:88px;padding:36px 44px;border-radius:32px;background:var(--butter)}
+.next h3{font-size:28px;max-width:17em}
+.next .acts{margin:0}
+footer{padding:32px 0 120px;color:var(--ink-soft)}
+/* 小郵差 */
+.helper{position:fixed;right:24px;bottom:24px;z-index:50}
+.call{width:76px;height:76px;border-radius:24px;border:0;background:var(--butter-deep);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 24px rgba(29,68,56,.18)}
+.call .px{width:36px}
+.chat{position:absolute;right:0;bottom:92px;width:min(400px,calc(100vw - 40px));padding:24px;border-radius:28px;background:var(--paper);box-shadow:0 16px 56px rgba(29,68,56,.24)}
+.chat[hidden]{display:none}
+.chat header{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:900}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--butter);font-size:24px;line-height:1;cursor:pointer}
+.faq{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.faq button{border:2px solid var(--line);background:none;border-radius:99px;padding:4px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.faq button:hover,.faq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media(max-width:1180px){.top .wrap{flex-wrap:wrap}.top nav{overflow-x:auto;max-width:100%}html{scroll-padding-top:140px}}
+@media(max-width:960px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:48px;min-height:0;padding-top:40px}
+  .show{height:clamp(300px,60vw,480px)}
+  .doors{grid-template-columns:minmax(0,420px);justify-content:center;gap:56px}
+}
+@media(max-width:700px){
+  .status{display:none}.show{gap:8px}.panel{border-radius:18px}.pill{padding:2px 12px;bottom:12px}
+  h1{font-size:27vw}.crew .px{width:25vw}.play{padding:64px 0}.next{padding:28px 24px}.next .btn{width:100%}.next .acts{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.door[aria-expanded=true] .leaf{transform:none}}
+/* ===== 像素 RPG 拱門與情境卡 ===== */
+.pxtalk{position:relative;display:table;margin:0 auto;padding:18px 28px;background:var(--paper);font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(24px,3vw,38px)!important;box-shadow:0 -5px 0 #1D1D22,0 5px 0 #1D1D22,-5px 0 0 #1D1D22,5px 0 0 #1D1D22,inset 0 -7px 0 #A9C6EA}
+.pxtalk::after{content:"";position:absolute;left:44px;bottom:-26px;width:30px;height:20px;background:#1D1D22;clip-path:polygon(0 0,100% 0,40% 100%)}
+.stage .leaf{background:#1D1D22!important;color:var(--paper)!important}
+.stage .inset{border-style:dashed}
+.push{margin-top:10px;padding:6px 18px;background:var(--mustard-fill);color:#1D1D22;font:900 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;box-shadow:0 -3px 0 var(--paper),0 3px 0 var(--paper),-3px 0 0 var(--paper),3px 0 0 var(--paper)}
+.door:hover .push{background:var(--paper)}
+.fate{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:0;border:0;background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 -6px 0 #1D1D22,0 6px 0 #1D1D22,-6px 0 0 #1D1D22,6px 0 0 #1D1D22,12px 12px 0 rgba(0,0,0,.25)}
+.fate::backdrop{background:rgba(10,20,16,.7)}
+.fate[open]{animation:fateIn .35s steps(5)}
+@keyframes fateIn{from{transform:scale(.6);opacity:0}}
+.fimg{height:260px;background:var(--t,#C9DDC6) center/cover no-repeat;display:grid;place-items:center;border-bottom:6px solid #1D1D22;image-rendering:pixelated}
+.fimg .px{height:200px;width:auto}
+.fbody{padding:26px 32px 30px}
+.ftag{display:inline-block;margin:0 8px 10px 0;padding:3px 10px;background:#1D1D22;color:var(--paper);font:700 14px/1.4 ui-monospace,Menlo,monospace,"Noto Sans TC"}
+.ftag.demo{background:var(--butter);color:var(--ink)}
+.fate h3{font-size:30px;font-family:"Noto Serif TC","Songti TC",serif}
+.fcore{margin-top:8px;font-size:20px;font-weight:700}
+.fsec{margin-top:18px;padding-top:14px;border-top:3px dashed #1D1D22}
+.fsec b{display:inline-block;margin-bottom:6px;padding:2px 8px;background:#8093CF;color:#fff;font-size:15px}
+.fsec p{line-height:1.7}
+.fsec small{display:block;margin-top:6px;color:var(--ink-soft);font-size:14px}
+.fclose{margin-top:24px;min-height:52px;padding:6px 22px;border:0;background:#1D1D22;color:var(--paper);font-weight:900;font-size:18px;cursor:pointer;box-shadow:4px 4px 0 var(--mustard-fill)}
+.fclose:hover{background:#2C6553}
+@media(max-width:760px){.fimg{height:180px}.fimg .px{height:150px}.fbody{padding:20px}.fate h3{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="sbar" data-page="0"></header>
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <div class="case">
+      <span class="num" id="num">22</span>
+      <select id="issue" aria-label="切換公投案">
+        <option value="2026-22">2026 第22案公投</option>
+        <option value="2025-21">2025 第21案公投</option>
+        <option value="2022-18">2022 18歲公民權</option>
+        <option value="2021-4">2021 四大公投</option>
+      </select>
+      <span class="status" id="status"></span>
+    </div>
+      <div class="title">
+        <div class="crew"><span data-px="agree"></span><span data-px="disagree"></span><span data-px="abstain"></span></div>
+        <h1>404</h1>
+      </div>
+      <p class="slogan">公投是你事！</p>
+      <p class="mission">讀懂公投在問什麼、投下去會怎樣，再用自己的話說出你的選擇。</p>
+      <div class="issue"><small>此次討論議題</small><p id="question"></p></div>
+      <div class="acts"><a class="btn solid" href="#doors">推開三扇門</a><a class="btn ghost" href="p1.html">先看公投規則</a></div>
+    </div>
+    <div class="show2" data-scout></div>
+  </section>
+  <section class="play" id="doors">
+    <div class="wrap">
+      <h2 class="pxtalk">推開任一座拱門，揭曉對應的未來情境</h2>
+      <div class="doors">
+        <div class="stage agree">
+          <button type="button" class="door" data-door="agree" aria-expanded="false" aria-label="同意：推開這扇門">
+            <span class="inside">
+              <span class="scene" data-scene="agree"></span>
+              <span class="reveal"><strong data-tag="agree"></strong><span data-text="agree"></span></span>
+            </span>
+            <span class="leaf"><span class="inset"><span class="mark" aria-hidden="true">○</span><span class="name">同意</span><span class="push">Push</span></span><span class="knob"></span></span>
+          </button>
+          <span class="guard" data-px="agree"></span>
+        </div>
+        <div class="stage abstain">
+          <button type="button" class="door" data-door="abstain" aria-expanded="false" aria-label="不投票：推開這扇門">
+            <span class="inside">
+              <span class="scene" data-scene="abstain"></span>
+              <span class="reveal"><strong data-tag="abstain"></strong><span data-text="abstain"></span></span>
+            </span>
+            <span class="leaf"><span class="inset"><span class="mark" aria-hidden="true">—</span><span class="name">不投票</span><span class="push">Push</span></span><span class="knob"></span></span>
+          </button>
+          <span class="guard" data-px="abstain"></span>
+        </div>
+        <div class="stage disagree">
+          <button type="button" class="door" data-door="disagree" aria-expanded="false" aria-label="不同意：推開這扇門">
+            <span class="inside">
+              <span class="scene" data-scene="disagree"></span>
+              <span class="reveal"><strong data-tag="disagree"></strong><span data-text="disagree"></span></span>
+            </span>
+            <span class="leaf"><span class="inset"><span class="mark" aria-hidden="true">✕</span><span class="name">不同意</span><span class="push">Push</span></span><span class="knob"></span></span>
+          </button>
+          <span class="guard" data-px="disagree"></span>
+        </div>
+      </div>
+      <dialog class="fate" id="fate" aria-labelledby="fT">
+        <div class="fimg" id="fImg"></div>
+        <div class="fbody">
+          <span class="ftag" id="fTag"></span><span class="ftag demo">情境示意</span>
+          <h3 id="fT"></h3>
+          <p class="fcore" id="fCore"></p>
+          <div id="fMore"></div>
+          <button class="fclose" id="fClose" type="button">關閉並回到三扇門</button>
+        </div>
+      </dialog>
+      <div class="next">
+        <h3>看完三座拱門後，進一步了解公投規則與門檻試算</h3>
+        <div class="acts"><a class="btn ghost" href="p2.html">跳到理解題目</a><a class="btn solid" href="p1.html">前往了解公投</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">404｜理性公投組課堂作品，非官方網站。投票資訊以中央選舉委員會公告為準。</div></footer>
+<div class="helper">
+  <div class="chat" id="chat" hidden>
+    <header>投票章小郵差<button class="x" id="chatX" type="button" aria-label="關閉">×</button></header>
+    <div class="faq"><button type="button" data-q="topic">這案在投什麼？</button><button type="button" data-q="who">投票資格？</button><button type="button" data-q="id">要帶什麼？</button></div>
+    <p id="ans" aria-live="polite">想知道什麼？點一個問題，我來回答。</p>
+  </div>
+  <button class="call" id="call" type="button" aria-label="問問投票章小郵差" aria-expanded="false" data-px="postman"></button>
+</div>
+<script>window.PAGE_URL=k=>({p0:'index.html',p1:'p1.html',p2:'p2.html',p3:'p3.html'})[k]</script>
+<script src="shared/pixel.js"></script>
+<script>
+/* ===== 內容設定：改文字只要改這裡 ===== */
+const ISSUES={
+ '2026-22':{num:'22',status:'已通過',art:true,q:'你是否支持政府使用「核電」振興經濟，以廢除「非核家園」的能源政策？',
+  topic:'第22案問的是：要不要支持使用核電，並廢除「非核家園」的能源政策。2026 年 11 月 28 日投票，結果為通過。',
+  agree:['核電重回選項','核電可能重新成為穩定供電的一環；也要面對安全檢查、地質風險與核廢料處置。'],
+  disagree:['維持非核家園','繼續走再生能源轉型；也要面對儲能調度、電網韌性與電價成本。'],
+  abstain:['交給去投票的人決定','通過要同時符合「同意多於不同意」和「同意票達投票權人 25%」。投票權人總數不會因為你沒去而變少，所以不投票不會幫任何一邊，結果會由去投票的人決定。'],
+  more:{
+   agree:[['真實世界借鏡','芬蘭從 1980 年代開始為高階核廢料研究選址，地方議會同意後才興建 Onkalo 深層地質處置場，前後花了數十年。日本在 2011 年福島核災後訂了新的安全標準，核電廠要通過原子力規制委員會審查、投入安全升級才能重啟。','資料來源：芬蘭 Posiva 公司、日本原子力規制委員會公開資料（本站整理）'],['專家權衡視角','看重核電的人強調它低碳、可以穩定供電；比較審慎的人提醒，前提是社會先對安全標準和核廢料去處有共識。','綜合正反雙方常見論點，不是特定專家的發言']],
+   disagree:[['真實世界借鏡','義大利在 1987 年公投後停止核電，2011 年再次公投否決重啟。德國依政策在 2023 年關閉最後三座核電機組，轉型期間要面對電網擴建、儲能建置和能源價格起伏。','資料來源：義大利與德國政府公開資料（本站整理）'],['專家權衡視角','支持非核的人看重安全與核廢料風險；比較審慎的人提醒，非核能不能走穩，要看儲能普及和電網調度能不能跟上用電成長。','綜合正反雙方常見論點，不是特定專家的發言']],
+   abstain:[['真實世界借鏡','2021 年四案公投的投票率約 41%，四案的同意票都沒達到 25% 門檻。2025 年第21案同意票比不同意票多，但只占投票權人的 21.7%，所以沒有通過。','資料來源：中選會公告'],['專家權衡視角','在有門檻的公投裡，門檻是用全部投票權人計算的。不去投票雖然沒有表態，結果一樣會影響到你。','依《公民投票法》第 29 條的門檻規定整理']]
+  }},
+ '2025-21':{num:'21',status:'未通過',art:true,q:'您是否同意第三核能發電廠經主管機關同意確認無安全疑慮後，繼續運轉？',
+  topic:'第21案問的是：核三廠在確認沒有安全疑慮後，要不要繼續運轉。2025 年 8 月投票，同意票較多，但沒達到 25% 門檻，結果為未通過。',
+  agree:['確認安全後續用','核三可能在安全審查通過後繼續運轉，作為轉型期間的電力來源。'],
+  disagree:['依時程退場','核三依原訂時程除役，把資源放在其他發電方式。'],
+  abstain:['門檻更難跨過','當時同意票比較多，卻沒達到 25% 門檻，所以沒有通過。']},
+ '2022-18':{num:'修憲',status:'未通過',q:'是否同意憲法修正案，讓年滿 18 歲的國民有選舉、罷免、創制、複決與參加公投的權利？',
+  topic:'這是 2022 年的修憲複決，問的是要不要把公民權年齡寫成 18 歲。它和一般公投不同，同意票要超過選舉人總額的一半。',
+  agree:['18 歲有公民權','選舉權年齡下修到 18 歲，和公投年齡一致。'],
+  disagree:['維持 20 歲','選舉權年齡不變，繼續討論成熟度與制度配套。'],
+  abstain:['離門檻更遠','修憲需要超過選舉人總額一半同意，不投票會讓它更難通過。']},
+ '2021-4':{num:'17–20',status:'均未通過',q:'重啟核四、禁止萊豬進口、公投綁大選、珍愛藻礁，四案各自是否同意？',
+  topic:'2021 年 12 月同一天有四案公投：重啟核四、禁止萊豬進口、公投綁大選、珍愛藻礁。四案都沒有通過。',
+  agree:['四案都改變現狀','重啟核四、禁止萊豬、公投綁大選、三接遷離大潭。'],
+  disagree:['四案都維持現行政策','核四不重啟、萊豬規定不變、公投與大選分開、三接照外推方案。'],
+  abstain:['投票率約 41%','四案的同意票都沒有達到 25% 門檻。']}
+};
+const FAQ={who:'年滿 18 歲的國民，在國內連續居住滿 6 個月（看戶籍登記），就可以投全國性公投。',id:'帶國民身分證、印章（也可以簽名）和投票通知單。身分證最重要。'};
+/* ===== 內容設定結束 ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let now=ISSUES['2026-22'];
+function setDoor(b,open){b.setAttribute('aria-expanded',open);b.parentNode.classList.toggle('open',open);
+  const k=b.dataset.door,n=b.querySelector('.name').textContent;
+  b.setAttribute('aria-label',open?`${n}：${now[k].join('。')} 再按一次關上`:`${n}：推開這扇門`)}
+function apply(key){
+  now=ISSUES[key];$('#num').textContent=now.num;$('#num').style.width=now.num.length>2?'auto':now.num==='修憲'?'60px':'';$('#num').style.padding=now.num.length>2?'0 10px':'';
+  $('#status').textContent=now.status;$('#question').textContent=now.q;
+  ['agree','disagree','abstain'].forEach(k=>{
+    $(`[data-tag=${k}]`).textContent=now[k][0];$(`[data-text=${k}]`).textContent=now[k][1];
+    $$(`[data-scene=${k}]`).forEach(s=>{s.style.backgroundImage=now.art?`url(assets/${k}.jpg)`:'none';s.innerHTML=now.art?'':pxSprite(k)});
+  });
+  $$('.door').forEach(b=>setDoor(b,false));
+  $('#ans').textContent='想知道什麼？點一個問題，我來回答。';$$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',false));
+}
+$('#issue').addEventListener('change',e=>apply(e.target.value));
+const TAGN={agree:'同意',disagree:'不同意',abstain:'不投票'};let lastDoor=null;
+function fate(k){
+  const f=$('#fate');$('#fTag').textContent=TAGN[k];$('#fT').textContent=now[k][0];$('#fCore').textContent=now[k][1];
+  const im=$('#fImg');im.style.backgroundImage=now.art?`url(assets/${k}.jpg)`:'none';im.innerHTML=now.art?'':pxSprite(k);
+  $('#fMore').innerHTML=(now.more&&now.more[k]||[]).map(([h,t,src])=>`<div class="fsec"><b>${h}</b><p>${t}</p><small>${src}</small></div>`).join('');
+  f.showModal();f.scrollTop=0;
+}
+$('#fClose').addEventListener('click',()=>$('#fate').close());
+$('#fate').addEventListener('close',()=>{$$('.door').forEach(b=>setDoor(b,false));if(lastDoor)lastDoor.focus({preventScroll:true})});
+$$('.door').forEach(b=>b.addEventListener('click',()=>{
+  const open=b.getAttribute('aria-expanded')!=='true';setDoor(b,open);
+  if(open){lastDoor=b;setTimeout(()=>fate(b.dataset.door),still?0:650)}
+  const g=b.parentNode.querySelector('.guard .px');g.classList.add('walk');setTimeout(()=>g.classList.remove('walk'),700);
+}));
+$$('.stage').forEach(s=>s.id='door-'+s.querySelector('.door').dataset.door);
+function chat(open){$('#chat').hidden=!open;$('#call').setAttribute('aria-expanded',open)}
+$('#call').addEventListener('click',()=>chat($('#chat').hidden));
+$('#chatX').addEventListener('click',()=>{chat(false);$('#call').focus()});
+$$('[data-q]').forEach(b=>b.addEventListener('click',()=>{$$('[data-q]').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#ans').textContent=b.dataset.q==='topic'?now.topic:FAQ[b.dataset.q]}));
+apply($('#issue').value);
+</script>
+</body>
+</html>

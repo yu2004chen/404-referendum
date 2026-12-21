@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404：理解題目</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="shared/theme.css">
+<style>
+/* 固定導覽列與右側區塊指示（和 p1、p3 相同） */
+.bar{position:sticky;top:0;z-index:40;background:rgba(255,254,250,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px 28px;min-height:68px}
+.brand{font-size:26px;font-weight:900;text-decoration:none;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:28px}
+.bar nav a{text-decoration:none;white-space:nowrap;color:var(--ink-soft);padding:8px 0}
+.bar nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:8px}
+.bar nav a[aria-current]{color:var(--ink);font-weight:700}
+.bar .btn{min-height:44px;padding:4px 20px}
+.toc{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;padding:10px 5px;border-radius:22px;background:rgba(255,254,250,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(29,68,56,.14)}
+.toc a{display:flex;align-items:center;justify-content:flex-end;min-height:40px;border-radius:14px;text-decoration:none;color:var(--ink-soft);white-space:nowrap}
+.toc i{width:14px;height:5px;margin:0 2px 0 auto;border-radius:9px;background:#A9BBB2;transition:.25s}
+.toc a[aria-current] i{width:20px;background:var(--ink)}
+.toc a[aria-current]{color:var(--ink);font-weight:700}
+.toc span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toc:hover,.toc:focus-within{padding:12px;background:rgba(255,254,250,.96)}
+.toc:hover span,.toc:focus-within span{position:static;clip-path:none;width:auto;height:auto;padding:4px 18px 4px 12px}
+.toc:hover a:hover{background:var(--butter)}
+html{scroll-padding-top:84px}
+[hidden]{display:none!important}
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(36px,4.4vw,60px)}
+.lead{margin-top:14px;max-width:30em;color:var(--ink-soft);font-size:22px}
+.tag{display:inline-block;margin-bottom:10px;padding:2px 14px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:700;font-size:17px}
+
+/* 第一關：公投認知（左右滑） */
+.quiz{background:var(--butter)}
+.stage{position:relative;display:grid;grid-template-columns:auto minmax(0,640px) auto;align-items:center;justify-content:center;gap:28px;margin-top:48px}
+.arrow{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px;min-height:120px;padding:14px;border:0;border-radius:24px;font-weight:900;font-size:22px;cursor:pointer;transition:transform .2s var(--ease)}
+.arrow svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.arrow.no{background:var(--brick-tint);color:#8E3A23}
+.arrow.yes{background:var(--blue-tint);color:#24506A}
+.arrow:hover{transform:scale(1.05)}
+.arrow:disabled{opacity:.35;cursor:default;transform:none}
+.win{border-radius:20px;background:var(--paper);box-shadow:0 18px 48px rgba(29,68,56,.16);overflow:hidden;touch-action:pan-y;user-select:none}
+.win.drag{transition:none}
+.win{transition:transform .35s var(--ease),opacity .35s}
+.win.out-l{transform:translateX(-120%) rotate(-14deg);opacity:0}
+.win.out-r{transform:translateX(120%) rotate(14deg);opacity:0}
+.chrome{display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--ink);color:var(--paper)}
+.chrome i{width:12px;height:12px;border-radius:50%;background:var(--butter-deep)}
+.chrome i+i{background:var(--brick-tint)}.chrome i+i+i{background:var(--blue-tint)}
+.chrome b{margin-left:auto;font-size:16px;font-weight:700;letter-spacing:.05em}
+.qbody{padding:36px 40px 40px;min-height:330px;display:flex;flex-direction:column}
+.lv{align-self:flex-start;padding:2px 14px;border-radius:99px;font-weight:700;font-size:17px;background:var(--mustard-tint);color:var(--mustard)}
+.qtext{margin:18px 0 0;font-size:clamp(24px,2.6vw,32px);font-weight:900;line-height:1.5}
+.hint{margin-top:auto;padding-top:24px;color:var(--ink-soft);font-size:17px}
+.fb{margin-top:22px;padding:18px 22px;border-radius:16px}
+.fb.ok{background:var(--blue-tint)}.fb.bad{background:var(--brick-tint)}
+.fb strong{font-size:24px}
+.fb p{margin-top:6px}
+.fb small{display:block;margin-top:6px;color:var(--ink-soft);font-size:16px}
+.fb .btn{margin-top:16px}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:28px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.dots i.ok{background:var(--blue);border-color:var(--blue)}.dots i.bad{background:var(--brick);border-color:var(--brick)}
+.dots i.now{transform:scale(1.25)}
+.done1{max-width:980px;margin:40px auto 0;text-align:center}
+.ckh{display:flex;align-items:center;justify-content:center;gap:14px}
+.ckh .lens{width:64px;shape-rendering:crispEdges}
+.ckh h3{font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(30px,3.6vw,44px);font-weight:900}
+.tray{margin:24px auto 0;padding:0 22px 26px;border:5px solid #333;border-radius:22px;background:repeating-linear-gradient(45deg,#6E6E6E 0 2px,#7A7A7A 2px 46px),#777;box-shadow:0 10px 0 #333}
+.tbar{display:flex;gap:8px;padding:12px 0 14px}.tbar i{width:16px;height:16px;border-radius:50%;background:#E5534B}.tbar i:nth-child(2){background:#E9B949}.tbar i:nth-child(3){background:#5FBF5A}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ck{position:relative;height:230px;border:0;padding:0;background:none;perspective:900px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.ck>span{position:absolute;inset:0;display:flex;flex-direction:column;border:2px solid #9AA7B4;background:#F4F4F1;backface-visibility:hidden;transition:transform .6s var(--ease);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ck .bk{transform:rotateY(180deg)}
+.ck.flip .fr{transform:rotateY(-180deg)}.ck.flip .bk{transform:none}
+.ck .wb{display:flex;align-items:center;gap:5px;height:20px;padding:0 8px;background:linear-gradient(#A7C4E4,#86A9D2);font-size:12px;color:#33506F;font-weight:700}
+.ck .tx{padding:10px 14px;font-size:16px;line-height:1.55;overflow:hidden}
+.ck .tx b{display:block;font-size:13px;color:#B23A26;margin-bottom:2px}
+.ck .mk{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.ck .mk.ok{background:#8DB43F}.ck .mk.bad{background:#D9493B}
+.ck .bk .tx{font-size:15px}.ck .bk strong{display:block;font-size:17px;margin-bottom:4px}.ck .bk small{display:block;margin-top:6px;color:var(--ink-soft);font-size:13px}
+.ck:hover .fr{box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.fine2{margin:20px 0 18px;color:var(--ink-soft)}
+.done1>p#d1t{margin-top:8px;font-size:22px;font-weight:700}
+.rev2{grid-column:1/-1;color:var(--ink);margin:0;padding:28px;border-radius:24px;background:var(--paper)}
+.rev2 h3{font-size:26px;margin-bottom:12px}
+.slist{margin:18px 0 0;padding-left:1.4em}
+.slist li{padding:10px 0;line-height:1.6;border-top:1px solid var(--line)}
+.slist b.pro{color:var(--blue)}.slist b.con{color:var(--brick)}
+.slist small{display:block;color:var(--ink-soft);font-size:15px}
+.done1 p{margin:8px 0 18px;color:var(--ink-soft)}
+
+/* 第二關：議題立場（兩個人各說一句） */
+.stance{background:var(--paper)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1040px;margin:48px auto 0}
+.side{display:flex;flex-direction:column;align-items:center}
+.say{position:relative;width:100%;min-height:200px;padding:28px 30px;border:3px solid var(--ink);border-radius:28px;background:var(--paper);text-align:left;font-size:22px;line-height:1.6;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.say::after{content:"";position:absolute;bottom:-17px;left:50%;width:28px;height:28px;margin-left:-14px;background:inherit;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.say:hover:not(:disabled){background:var(--butter);transform:translateY(-3px)}
+.say:disabled{cursor:default}
+.say b{display:block;margin-bottom:8px;font-size:17px;color:var(--ink-soft)}
+.say.pick{background:var(--butter-deep)}
+.say.pro{border-color:var(--blue)}.say.con{border-color:var(--brick)}
+.say small{display:block;margin-top:12px;font-size:16px;color:var(--ink-soft)}
+.who{display:flex;flex-direction:column;align-items:center;margin-top:30px}
+.who .ring{display:grid;place-items:center;width:132px;height:132px;border-radius:50%;border:4px solid #C9A36A;background:var(--butter)}
+.who .px{width:58px}
+.who span{margin-top:10px;font-weight:900;font-size:22px}
+.who span.pro{color:var(--blue)}.who span.con{color:var(--brick)}
+.flipc{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:40px}
+.flipc .lbl{font-weight:700;white-space:nowrap}
+.digits{display:flex;gap:6px;padding:10px 12px;border-radius:12px;background:#D99B2B;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.digits b{display:grid;place-items:center;width:44px;height:58px;border-radius:8px;color:#fff;font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+.digits.pro b{background:var(--blue)}.digits.con b{background:var(--brick)}
+.digits b.tick{animation:tick .4s var(--ease)}
+@keyframes tick{0%{transform:rotateX(90deg)}100%{transform:none}}
+.sfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:28px}
+.sfoot p{color:var(--ink-soft)}
+.note{max-width:46em;margin:28px auto 0;text-align:center;color:var(--ink-soft);font-size:17px}
+
+/* 結果卡 */
+.result{background:var(--ink);color:var(--paper)}
+.result .lead{color:#D3DED6}
+.res{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
+.card{position:relative;padding:18px;border-radius:22px;background:#2F6B4F;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-4deg);color:var(--ink)}
+.cin{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:16px;border-radius:14px;background:#F4E9C8;border:3px solid #C9A36A}
+.pic{display:grid;place-items:center;border-radius:10px;background:linear-gradient(#BFE3F0,#E9F4D7);border:3px solid #C9A36A;min-height:200px}
+.pic .px{width:96px}
+.score{grid-column:1;padding:10px;border-radius:10px;border:3px solid #C9A36A;text-align:center;font-weight:900}
+.score em{display:block;font-style:normal;font-size:44px;line-height:1.1}
+.info{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px;border-radius:10px;border:3px solid #C9A36A}
+.info .big{font-size:56px;font-weight:900;color:#2F6B4F;line-height:1}
+.info .case{padding:2px 12px;border-radius:99px;background:#2F6B4F;color:#F4E9C8;font-size:15px;font-weight:700}
+.info .lean{margin-top:4px;font-size:15px;font-weight:700;color:var(--ink-soft)}
+.info .side2{font-size:30px;font-weight:900;padding:0 14px;border:3px solid #2F6B4F;border-radius:12px}
+.info .q2{font-size:14px;line-height:1.4}
+.rank{grid-column:1/-1;padding:10px;border-radius:12px;background:#2F6B4F;color:#F4E9C8;text-align:center;font-size:30px;font-weight:900;letter-spacing:.06em}
+.talk2 h3{font-size:clamp(30px,3.2vw,44px)}
+.talk2 .line{margin-top:12px;font-size:22px}
+.bub2{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:22px 22px 22px 4px;background:var(--butter);color:var(--ink);font-weight:900;font-size:22px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.acts .btn{border-color:var(--paper);color:var(--paper)}
+.acts .btn:hover{background:var(--paper);color:var(--ink)}
+.acts .btn.gold{background:var(--mustard-fill);border-color:var(--mustard-fill);color:var(--ink)}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.share button{min-height:48px;padding:6px 18px;border-radius:99px;border:2px solid #6F8F82;background:none;color:var(--paper);font-weight:700;cursor:pointer}
+.share button:hover{background:var(--paper);color:var(--ink)}
+.smsg{margin-top:12px;min-height:1.6em;color:var(--butter)}
+.lock{margin-top:48px;padding:40px;border:3px dashed #6F8F82;border-radius:24px;text-align:center;font-size:22px}
+.fine2{margin-top:18px;font-size:16px;color:#A9BBB2}
+
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-top:88px;padding-bottom:88px}
+.next h3{font-size:clamp(28px,3vw,40px);max-width:15em}
+.next div{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:0 0 120px;color:var(--ink-soft)}
+@media(max-width:960px){
+  .bar .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:6px}.bar nav{order:3;width:100%;overflow-x:auto;gap:22px}html{scroll-padding-top:120px}
+  .res{grid-template-columns:minmax(0,1fr)}.card{transform:rotate(-2deg)}
+}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.tray{padding:0 12px 16px}.ck{height:200px}
+
+  .bar nav{gap:10px;justify-content:space-between}.toc{display:none}.sec{padding:64px 0}
+  .stage{grid-template-columns:1fr 1fr;gap:14px}.win{grid-column:1/-1;grid-row:1}.arrow{min-height:72px;flex-direction:row;justify-content:center}
+  .arrow svg{width:30px;height:30px}.qbody{padding:26px 22px 28px;min-height:280px}
+  .duel{grid-template-columns:minmax(0,1fr);gap:28px}.side{flex-direction:row-reverse;align-items:flex-end;gap:12px}
+  .say{min-height:0;padding:20px;font-size:20px}.say::after{left:auto;right:-17px;bottom:30px;transform:rotate(-45deg)}
+  .arrow br{display:none}.flipc{flex-wrap:wrap;gap:10px 12px}.flipc .lbl{font-size:17px}.digits b{width:34px;height:46px;font-size:26px}
+  .who{margin-top:0}.who .ring{width:76px;height:76px}.who .px{width:34px}.who span{font-size:16px}
+  .cin{grid-template-columns:120px 1fr;padding:10px;gap:10px}.pic{min-height:130px}.pic .px{width:64px}.score em{font-size:32px}
+  .info .big{font-size:40px}.info .side2{font-size:22px}.rank{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="sbar" data-page="2"></header>
+<nav class="toc" id="toc" aria-label="本頁區塊"><a href="#quiz"><span>第一關：公投常識</span><i></i></a><a href="#stance"><span>第二關：聽聽兩邊</span><i></i></a><a href="#result"><span>結果卡</span><i></i></a><a href="#next"><span>下一步</span><i></i></a></nav>
+<main id="top">
+  <section class="sec quiz" id="quiz"><div class="wrap">
+    <span class="tag">第一關</span>
+    <h2>公投常識，對還是錯？</h2>
+    <p class="lead">一次 6 題，從簡單到難。覺得對就往右滑，覺得錯就往左滑，也可以按兩邊的按鈕或鍵盤方向鍵。6 題都答完才一起對答案。</p>
+    <div id="q1">
+      <div class="stage">
+        <button class="arrow no" id="bNo" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>錯誤<br>左滑</button>
+        <div class="win" id="win" aria-live="polite">
+          <div class="chrome"><i></i><i></i><i></i><b id="qno"></b></div>
+          <div class="qbody"><span class="lv" id="lv"></span><p class="qtext" id="qtext"></p>
+            <p class="hint" id="hint">← 錯　　對 →</p></div>
+        </div>
+        <button class="arrow yes" id="bYes" type="button"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>正確<br>右滑</button>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="done1" id="done1" hidden>
+      <div class="ckh"><svg class="lens" viewBox="0 0 20 20" aria-hidden="true"><circle cx="12" cy="8" r="6.5" fill="#fff" stroke="#A8261E" stroke-width="2.4"/><path d="M7.5 12.5L2 18" stroke="#A8261E" stroke-width="3.4" stroke-linecap="square"/></svg><h3>來對答案唄！</h3></div>
+      <p id="d1t"></p>
+      <div class="tray"><div class="tbar"><i></i><i></i><i></i></div><div class="cgrid" id="cgrid"></div></div>
+      <p class="fine2">點一張卡片翻面，看這題的詳解。法條出處：《公民投票法》，全國法規資料庫。</p>
+      <a class="btn solid" href="#stance">前往第二關</a>
+    </div>
+  </div></section>
+
+  <section class="sec stance" id="stance"><div class="wrap">
+    <span class="tag">第二關</span>
+    <h2>同一件事，兩種說法</h2>
+    <p class="lead">第 22 案的意見發表會上，正反雙方從同一個角度提出不同看法。一次 7 組，選你比較認同的那一句。7 組都選完，到結果卡才會揭曉你選的是哪一方。</p>
+    <div id="s1">
+      <p class="note" id="sang" style="margin-top:32px;font-weight:700;color:var(--ink)"></p>
+      <div class="duel">
+        <div class="side"><button class="say" id="sayL" type="button"></button><div class="who"><span class="ring" data-px="b"></span><span id="whoL">說法 A</span></div></div>
+        <div class="side"><button class="say" id="sayR" type="button"></button><div class="who"><span class="ring" data-px="d"></span><span id="whoR">說法 B</span></div></div>
+      </div>
+      <div class="sfoot"><p id="spos"></p><button class="btn solid" id="snext" type="button" hidden>下一組</button></div>
+    </div>
+    <p class="note">說法摘自中選會第 22 案五場意見發表會，標示場次、發言人與時間。句中數字是發言人自己提出的，網站只轉述，沒有另外查證。</p>
+  </div></section>
+
+  <section class="sec result" id="result"><div class="wrap">
+    <span class="tag" style="background:var(--butter);color:var(--ink)">結果卡</span>
+    <h2>你的公投闖關結果</h2>
+    <p class="lead">兩關都完成，就能領取結果卡，分享給朋友一起挑戰。</p>
+    <div class="lock" id="lock">還沒完成兩關喔。<span id="lockwhy"></span></div>
+    <div class="res" id="res" hidden>
+      <div class="card" id="card" aria-label="結果卡">
+        <div class="cin">
+          <div class="pic" id="pic"></div>
+          <div class="info"><span class="big">404</span><span class="case">公投第 22 案</span><span class="lean">這次選的論點比較靠近</span><span class="side2" id="cside"></span><span class="q2">你是否支持政府使用「核電」振興經濟，以廢除「非核家園」的能源政策？</span></div>
+          <div class="score">答對題數<em id="cscore"></em></div>
+          <div class="rank" id="crank"></div>
+        </div>
+      </div>
+      <div class="rev2" style="order:3"><h3>第二關揭曉：你選的是哪一方？</h3>
+        <div class="flipc" aria-live="polite"><span class="lbl">同意方論點</span><span class="digits pro" id="cPro"><b>0</b><b>0</b></span><span class="digits con" id="cCon"><b>0</b><b>0</b></span><span class="lbl">不同意方論點</span></div>
+        <ol class="slist" id="slist"></ol></div>
+      <div class="talk2">
+        <h3 id="rlv"></h3>
+        <p class="line" id="rline"></p>
+        <span class="bub2" id="rbub"></span>
+        <div class="acts"><button class="btn gold" id="again" type="button">我要雪恥 再測一次</button><a class="btn" href="p3.html">前往最終選擇</a></div>
+        <div class="share" aria-label="分享結果"><button type="button" data-s="sys">分享…</button><button type="button" data-s="ig">Instagram</button><button type="button" data-s="fb">Facebook</button><button type="button" data-s="th">Threads</button><button type="button" data-s="sc">Snapchat</button><button type="button" data-s="dl">下載結果圖</button></div>
+        <p class="smsg" id="smsg" role="status"></p>
+        <p class="fine2">結果卡只顯示你這次選的論點比較靠近哪一方，不代表投票建議。作答紀錄只存在這個頁面，不會上傳。</p>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="wrap next" id="next"><h3>兩邊的理由都聽過了，接下來做出你的選擇</h3><div><a class="btn ghost" href="p1.html">重看公投規則</a><a class="btn solid" href="p3.html">前往最終選擇</a></div></div>
+</main>
+<footer><div class="wrap">404｜理性公投組課堂作品，非官方網站。投票資訊以中央選舉委員會公告為準。</div></footer>
+<div class="helper">
+  <div class="chat" id="chat" hidden>
+    <header>投票章小郵差<button class="x" id="chatX" type="button" aria-label="關閉">×</button></header>
+    <div class="faq" id="faq"></div>
+    <p id="ans" aria-live="polite">想知道什麼？點一個問題，我來回答。</p>
+  </div>
+  <button class="call" id="call" type="button" aria-label="問問投票章小郵差" aria-expanded="false" data-px="postman"></button>
+</div>
+<script>window.PAGE_URL=k=>({p0:'index.html',p1:'p1.html',p2:'p2.html',p3:'p3.html'})[k]</script>
+<script src="shared/pixel.js"></script>
+<script>
+/* ===== 內容設定：改文字只要改這裡（題目來源見 p2/題庫.md） ===== */
+/* 公投認知：[難度 0初 1中 2高, 敘述, 答案 true=對, 解析, 法條] */
+const QUIZ=[
+ [0,'年滿 18 歲、未受監護宣告的國民，就有公投權。',true,'公投年齡是 18 歲。','第 7 條'],
+ [0,'要投全國性公投，需要在國內繼續居住 6 個月以上。',true,'依戶籍登記資料計算，算到投票日前一天。','第 8 條'],
+ [0,'只要同意票比不同意票多，公投就通過。',false,'同意票還要達到全體投票權人總額的四分之一。','第 29 條'],
+ [0,'圈好公投票以後，可以拿給旁邊的人看自己圈了什麼。',false,'圈定後不得將圈定內容出示他人。','第 21 條'],
+ [0,'公投票上會印出案號、主文，以及「同意」「不同意」兩欄。',true,'要用選委會準備的工具圈選。','第 21 條'],
+ [0,'全國性公投的主管機關是中央選舉委員會。',true,'由中選會指揮監督各地選委會辦理。','第 3 條'],
+ [0,'一般人民可以提出全國性公投案。',true,'由提案人的領銜人向中選會提出。','第 9 條'],
+ [1,'通過門檻的「四分之一」，算的是「當天有去投票的人」的四分之一。',false,'算的是全體投票權人總額，沒去投的人也算在裡面。','第 29 條'],
+ [1,'預算、租稅、薪俸和人事事項，不能當作公投題目。',true,'法律明文排除。','第 2 條'],
+ [1,'公投沒有通過，隔年就可以再提同一件事。',false,'結果公告起二年內，不得就同一事項重新提出。','第 32 條'],
+ [1,'一個公投案可以同時問好幾件事。',false,'一案只能問一件事。','第 9 條'],
+ [1,'公投可以在網路上提案和連署。',true,'中選會要建置電子系統，提供提案和連署。','第 9 條'],
+ [1,'正反雙方的電視發表會或辯論會至少要辦 5 場，而且要網路直播。',true,'錄影和錄音也要公開在中選會網站。','第 17 條'],
+ [1,'公投案成立後 3 到 6 個月內如果有全國性選舉，公投要和選舉同一天舉行。',true,'這就是常說的「公投綁大選」。','第 23 條'],
+ [2,'除了人民，立法院也可以提出重大政策的公投案。',true,'第 22 案就是由立法院提出的。','第 15 條'],
+ [2,'連署人數要達到最近一次總統選舉選舉人總數的 15%。',false,'是 1.5%。提案人數則是萬分之一。','第 10、12 條'],
+ [2,'法律的複決案通過後，原本的法律從公告之日算起第 3 天失效。',true,'由選委會在投票完畢 7 日內公告結果。','第 30 條'],
+ [2,'立法原則的創制案通過後，行政院要在 3 個月內研擬法律案，送立法院審議。',true,'立法院要在下一會期休會前審完。','第 30 條'],
+ [2,'重大政策的公投通過後，行政機關 2 年內不得變更公投決定的施政內容。',true,'這是公投通過後的約束力。','第 30 條'],
+ [2,'重大政策的公投通過後，主管機關沒有照做，公投法裡有專門處罰這種情況的罰則。',false,'第 30 條只規定要做「必要處置」，罰則章（第 33–46 條）沒有處罰這種情況的條文。','第 30、33–46 條']
+];
+/* 議題立場：[角度, 同意方說法, 出處, 不同意方說法, 出處] */
+const STANCE=[
+ ['AI 用電','AI 和半導體需要全天不斷電的穩定電力，太陽能和風電做不到。','第 1 場｜牛煦庭｜00:11:25','經濟部估算 2035 年夜間尖峰需求 47.9 GW，就算不算核能，供電能力也有 59 GW。','第 1 場｜陳培瑜｜00:18:01'],
+ ['時程','AI 廠 1.5 到 3 年就蓋好，核電重啟最快 1 年半，比蓋新電網來得及。','第 2 場｜陳忠順｜00:05:19','再運轉要依法審查設備老化和腐蝕，安全驗證不能用投票取代。','第 2 場｜賴建信｜00:38:51'],
+ ['夜間供電','太陽下山後光電幾乎歸零，夜間備轉容量率還下修到 7%，供電很吃緊。','第 4 場｜洪玉祥｜00:08:00','近三年核電機組陸續停機，備轉容量率沒有一天低於 6%。','第 2 場｜賴建信｜00:18:18'],
+ ['發電成本','核電每度約 1.4 到 1.5 元，比風電和光電的收購價便宜很多。','第 1 場｜牛煦庭｜00:04:51','澳洲研究估計 SMR 每度約 7 到 13 元，比再生能源還貴。','第 5 場｜鄧宇佑｜00:31:00'],
+ ['重啟成本','重啟核電每年可以少買天然氣，估計省下約 2,400 億元。','第 5 場｜黃士修｜00:30:00','和核三同型的美國魔鬼谷電廠，為了延役花了約 3,892 億台幣更新設備。','第 4 場｜王守成｜00:35:00'],
+ ['經濟','工業電價連續調漲，成本最後轉嫁到中小企業和民生物價。','第 1 場｜牛煦庭｜00:07:11','核電機組停機後，台灣 GDP 成長率仍到 8.76%，看不出核電和經濟成長的關係。','第 2 場｜賴建信｜00:14:53'],
+ ['地震','台灣到處都有斷層，核安的關鍵是耐震設計和補強。','第 3 場｜黃士修｜00:13:51','官方鑽探顯示，幾座核電廠都有斷層貫穿或在附近。','第 4 場｜王守成｜00:14:00'],
+ ['國際經驗','美國超過 90 座機組獲准延役到 60 年甚至 80 年，日本也重啟了核電廠。','第 4 場｜洪玉祥｜00:36:00','芬蘭花了四十多年凝聚共識，原則是沒有處置方案就不設電廠。','第 3 場｜沈佩玲｜00:23:56'],
+ ['核廢料','核廢料體積小、固體封存並全天監控，芬蘭的最終處置場已經啟用。','第 1 場｜牛煦庭｜00:30:34','台灣低階核廢沒有最終處置場，高階處置也還沒立法。','第 5 場｜鄧宇佑｜00:23:00'],
+ ['減碳','台灣電力約八成五來自火力，排碳係數沒有達標，排除核電會讓減碳更難。','第 2 場｜陳忠順｜00:08:07','去年全球新增的發電裝置，再生能源約 800 GW，核能只有約 3 GW。','第 1 場｜陳培瑜｜00:43:25'],
+ ['科技大廠','微軟、亞馬遜、Google 等科技大廠都在採購核電。','第 4 場｜洪玉祥｜00:11:00','Google 簽的能源合約裡，約 97% 是再生能源，核電只占約 3%。','第 5 場｜鄧宇佑｜00:18:00'],
+ ['國際標準','國際趨勢從 RE100 走向包含核能的 24/7 全時無碳電力（CFE）。','第 1 場｜牛煦庭｜00:12:31','台積電承諾的是 RE100，而 RE100 不把核能算進去。','第 4 場｜王守成｜00:31:00'],
+ ['能源安全','天然氣存量只有 7 到 14 天，一旦被海上封鎖就會缺電；核燃料可以存好幾年。','第 1 場｜牛煦庭｜00:33:56','戰爭時核電廠的冷卻、輸電線路和人員到班都有風險，核電廠不是行動電源。','第 3 場｜沈佩玲｜00:44:24'],
+ ['空氣品質','不用核電，就得靠大量火力發電，空污影響健康。','第 1 場｜牛煦庭｜00:28:31','近八年燃煤用量降到新低，空污排放減少約八成。','第 1 場｜陳培瑜｜00:42:24'],
+ ['公投本身','2018 年「以核養綠」公投已經通過，應該再用公投直接表達民意。','第 3 場｜黃士修｜00:02:09','主文沒有寫清楚要重啟哪座電廠、蓋在哪裡、花多少錢，通過後仍要回到立法院處理。','第 5 場｜鄧宇佑｜00:34:00']
+];
+/* 等級：[最少答對題數, 名稱, 台詞, 泡泡, 小人配件] */
+const LEVELS=[
+ [0,'LV.1 公投小北鼻','公投知識累積中…加油٩(๑•̀ω•́๑)۶','我不要當北鼻！','baby'],
+ [2,'LV.2 公投小學生','剛戒掉奶瓶🍼公投知識增加中！','菜鳥升級中！','student'],
+ [4,'LV.3 公投小老師','已經可以當小老師啦～我超強♪( ´θ｀)ノ','我要當老師！','teacher'],
+ [6,'LV.4 公投小博士','公投知識就沒有我不知道的 (≧∇≦) 我是最強的！','博士學位輕輕鬆鬆 get！','doctor']
+];
+const FAQ=[['題目從哪裡來？','第一關對照《公民投票法》條文；第二關摘自中選會第 22 案五場意見發表會，每句都標了場次和發言人。'],['結果卡會告訴我該投什麼嗎？','不會。結果卡只顯示你這次選的論點比較靠近哪一方，投票還是由你自己決定。'],['可以再玩一次嗎？','可以。按「我要雪恥 再測一次」，會重新抽題目。']];
+/* ===== 內容設定結束 ===== */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 等級小人：同一個角色，加上不同配件 */
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const ACC={
+  baby:R(4,8,4,2,'#7FB7D6')+R(5,8,2,1,'#F4C430')+R(2,10,8,2,'#FFFEFA'),
+  student:R(2,-2,8,3,'#DDAA35')+R(1,1,10,1,'#8F6710'),
+  teacher:R(2,5,3,1,'#22332D')+R(7,5,3,1,'#22332D')+R(2,6,1,2,'#22332D')+R(4,6,1,2,'#22332D')+R(7,6,1,2,'#22332D')+R(9,6,1,2,'#22332D')+R(5,6,2,1,'#22332D'),
+  doctor:R(-1,-2,14,1,'#22332D')+R(2,-1,8,2,'#22332D')+R(12,-1,1,4,'#DDAA35')+R(11,3,3,1,'#DDAA35')
+};
+const lvSprite=k=>pxSprite('me').replace('viewBox="0 -1 12 20"','viewBox="-2 -3 16 22"').replace('</svg>',ACC[k]+'</svg>');
+
+/* ===== 第一關 ===== */
+let qs=[],qi=0,right=0,busy=false;
+const LVN=['初級','中級','高級'];
+let ans=[];
+function q1Start(){
+  qs=[0,1,2].flatMap(l=>shuffle(QUIZ.filter(q=>q[0]===l)).slice(0,2));qi=0;right=0;ans=[];
+  $('#q1').hidden=false;$('#done1').hidden=true;
+  $('#dots').innerHTML=qs.map(()=>'<i></i>').join('');q1Show();
+}
+function q1Show(){
+  const q=qs[qi],w=$('#win');busy=false;
+  w.className='win';w.style.transform='';
+  $('#qno').textContent=`第 ${qi+1} / ${qs.length} 題`;$('#lv').textContent=LVN[q[0]];$('#qtext').textContent=q[1];
+  $('#hint').hidden=false;$('#bNo').disabled=$('#bYes').disabled=false;
+  $$('#dots i').forEach((d,i)=>{d.classList.toggle('now',i===qi);d.classList.toggle('ok',i<qi)});
+}
+function q1Answer(v){
+  if(busy)return;busy=true;const q=qs[qi];ans[qi]=v;if(v===q[2])right++;
+  $('#bNo').disabled=$('#bYes').disabled=true;
+  const w=$('#win');w.classList.add(v?'out-r':'out-l');
+  setTimeout(()=>{if(qi<qs.length-1){qi++;q1Show()}else q1End()},360);
+}
+function q1End(){
+  $('#q1').hidden=true;$('#done1').hidden=false;q1Done=true;
+  $('#d1t').textContent=`第一關：答對 ${right} / 6 題`;
+  $('#cgrid').innerHTML=qs.map((q,i)=>{const ok=ans[i]===q[2];return `<button class="ck" type="button" aria-label="第 ${i+1} 題，${ok?'答對':'答錯'}，點擊翻面看詳解"><span class="fr"><span class="wb">◀ ▶ ⟳ 第 ${i+1} 題</span><span class="tx"><b>${LVN[q[0]]}｜你答「${ans[i]?'對':'錯'}」</b>${q[1]}</span><span class="mk ${ok?'ok':'bad'}" aria-hidden="true">${ok?'✓':'✕'}</span></span><span class="bk"><span class="wb">此題詳解</span><span class="tx"><strong>這句是「${q[2]?'對':'錯'}」的</strong>${q[3]}<small>《公民投票法》${q[4]}</small></span></span></button>`}).join('');
+  $$('.ck').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
+  $('#done1').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+  showResult();
+}
+$('#bNo').addEventListener('click',()=>q1Answer(false));
+$('#bYes').addEventListener('click',()=>q1Answer(true));
+/* 拖曳滑動 */
+(()=>{const w=$('#win');let x0=null,dx=0;
+  w.addEventListener('pointerdown',e=>{if(busy||e.target.closest('button'))return;x0=e.clientX;dx=0;w.classList.add('drag');w.setPointerCapture(e.pointerId)});
+  w.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;w.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`});
+  const up=()=>{if(x0===null)return;x0=null;w.classList.remove('drag');if(Math.abs(dx)>90)q1Answer(dx>0);else w.style.transform=''};
+  w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+})();
+addEventListener('keydown',e=>{const r=$('#quiz').getBoundingClientRect();if(r.top>innerHeight*.6||r.bottom<innerHeight*.3||$('#q1').hidden||busy)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();q1Answer(false)}if(e.key==='ArrowRight'){e.preventDefault();q1Answer(true)}});
+
+/* ===== 第二關 ===== */
+let ss=[],si=0,pro=0,con=0,q1Done=false,q2Done=false,proLeft=[];
+function setDigits(el,n){const s=String(n).padStart(2,'0');[...el.children].forEach((b,i)=>{if(b.textContent!==s[i]){b.textContent=s[i];b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}})}
+function s1Start(){ss=shuffle(STANCE).slice(0,7);proLeft=ss.map(()=>Math.random()<.5);si=0;pro=0;con=0;picks=[];s1Show()}
+function s1Show(){
+  const s=ss[si],pl=proLeft[si];
+  $('#sang').textContent=`第 ${si+1} / 7 組｜角度：${s[0]}`;
+  [['#sayL','#whoL',pl],['#sayR','#whoR',!pl]].forEach(([b,w,isPro],k)=>{
+    const el=$(b);el.disabled=false;el.className='say';el.dataset.pro=isPro?1:0;
+    el.innerHTML=`<b>說法 ${k?'B':'A'}</b>${isPro?s[1]:s[3]}`;$(w).textContent=`說法 ${k?'B':'A'}`;$(w).className='';
+  });
+  $('#snext').hidden=true;$('#spos').textContent='點一句你比較認同的說法';
+}
+let picks=[];
+function s1Pick(btn){
+  if(btn.disabled)return;
+  $('#sayL').disabled=$('#sayR').disabled=true;btn.classList.add('pick');
+  const isPro=btn.dataset.pro==='1';picks[si]=isPro;if(isPro)pro++;else con++;
+  $('#spos').textContent=`已選 ${si+1} / 7 組`;
+  setTimeout(()=>{if(si<6){si++;s1Show()}else{q2Done=true;$('#spos').textContent='第二關完成！到結果卡揭曉你選的是哪一方。';$('#snext').textContent='看結果卡';$('#snext').hidden=false;showResult()}},450);
+}
+$('#sayL').addEventListener('click',e=>s1Pick(e.currentTarget));
+$('#sayR').addEventListener('click',e=>s1Pick(e.currentTarget));
+$('#snext').addEventListener('click',()=>$('#result').scrollIntoView({behavior:still?'auto':'smooth'}));
+
+/* ===== 結果卡 ===== */
+let LVnow=LEVELS[0];
+function showResult(){
+  const ready=q1Done&&q2Done;$('#lock').hidden=ready;$('#res').hidden=!ready;
+  $('#lockwhy').textContent=!q1Done&&!q2Done?'先從第一關開始吧！':!q1Done?'還差第一關。':'還差第二關。';
+  if(!ready)return;
+  LVnow=[...LEVELS].reverse().find(l=>right>=l[0]);
+  $('#pic').innerHTML=lvSprite(LVnow[4]);
+  $('#cscore').textContent=`${right}/6`;$('#crank').textContent=LVnow[1].replace(/^LV\.\d /,'');
+  $('#cside').textContent=pro===con?'兩邊一樣多':pro>con?'同意方':'不同意方';
+  setDigits($('#cPro'),pro);setDigits($('#cCon'),con);
+  $('#slist').innerHTML=ss.map((x,i)=>`<li><b class="${picks[i]?'pro':'con'}">${picks[i]?'同意方':'不同意方'}</b>｜${x[0]}<br>${picks[i]?x[1]:x[3]}<small>${picks[i]?x[2]:x[4]}</small></li>`).join('');
+  $('#rlv').textContent=LVnow[1];$('#rline').textContent=`「${LVnow[2]}」`;$('#rbub').textContent=LVnow[3];
+  $('#again').hidden=false;$('#smsg').textContent='';
+}
+$('#again').addEventListener('click',()=>{q1Done=q2Done=false;q1Start();s1Start();showResult();$('#quiz').scrollIntoView({behavior:'smooth'})});
+
+/* 分享：畫成圖片 */
+function shareText(){return `我在「404｜公投是你事！」闖關拿到 ${LVnow[1]}，公投常識答對 ${right}/6 題！你也來挑戰：`}
+function pageUrl(){return location.protocol.startsWith('http')?location.href.split('#')[0]:''}
+async function drawCard(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+  const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  g.fillStyle='#1D4438';g.fillRect(0,0,1080,1350);
+  g.fillStyle='#2F6B4F';g.beginPath();g.roundRect(90,150,900,1050,40);g.fill();
+  g.fillStyle='#F4E9C8';g.beginPath();g.roundRect(120,180,840,990,28);g.fill();
+  g.fillStyle='#BFE3F0';g.beginPath();g.roundRect(160,220,360,400,20);g.fill();
+  const svg=lvSprite(LVnow[4]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="330" ');
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode().catch(()=>{});
+  g.imageSmoothingEnabled=false;try{g.drawImage(img,220,250,240,330)}catch(e){}
+  g.fillStyle='#2F6B4F';g.textAlign='center';g.font=`900 150px ${F}`;g.fillText('404',740,360);
+  g.font=`700 40px ${F}`;g.fillText('公投第 22 案',740,430);
+  g.fillStyle='#4F6B61';g.font=`700 34px ${F}`;g.fillText('這次選的論點比較靠近',740,510);
+  g.fillStyle='#1D4438';g.font=`900 64px ${F}`;g.fillText($('#cside').textContent,740,590);
+  g.font=`900 44px ${F}`;g.fillText('答對題數',340,700);g.font=`900 110px ${F}`;g.fillText(`${right}/6`,340,820);
+  g.fillStyle='#2F6B4F';g.beginPath();g.roundRect(160,900,760,130,24);g.fill();
+  g.fillStyle='#F4E9C8';g.font=`900 64px ${F}`;g.fillText(LVnow[1],540,988);
+  g.fillStyle='#1D4438';g.font=`700 34px ${F}`;g.fillText(LVnow[3],540,1110);
+  g.fillStyle='#FBF1C7';g.font=`900 54px ${F}`;g.fillText('404｜公投是你事！',540,100);
+  g.font=`400 30px ${F}`;g.fillText('只顯示論點傾向，不代表投票建議',540,1280);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+const say=t=>$('#smsg').textContent=t;
+function download(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='404_公投結果卡.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$$('.share button').forEach(b=>b.addEventListener('click',async()=>{
+  const k=b.dataset.s,url=pageUrl(),text=shareText();
+  if(k==='fb'){if(!url)return say('網站上線後才能分享到 Facebook。先下載結果圖吧！');open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank','noopener');return}
+  if(k==='th'){open('https://www.threads.net/intent/post?text='+encodeURIComponent(text+' '+url),'_blank','noopener');return}
+  const blob=await drawCard();
+  if(k==='dl'){download(blob);say('結果圖已下載。');return}
+  const file=new File([blob],'404_公投結果卡.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text:text+' '+url});say(k==='sys'?'':`在分享選單裡選 ${b.textContent}。`)}catch(e){}
+  }else{download(blob);say(k==='sys'?'這個瀏覽器不支援直接分享，已幫你下載結果圖。':`${b.textContent} 沒有網頁分享入口。已下載結果圖，打開 App 上傳就可以了。`)}
+}));
+
+/* 右側區塊指示 */
+const toc=$$('#toc a'),secs=toc.map(a=>$(a.getAttribute('href')));
+function mark(){let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.45)n=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-40)n=secs.length-1;toc.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',mark,{passive:true});mark();
+
+/* 小郵差 */
+$('#faq').innerHTML=FAQ.map(q=>`<button type="button" aria-pressed="false">${q[0]}</button>`).join('');
+$$('#faq button').forEach((b,i)=>b.addEventListener('click',()=>{$$('#faq button').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#ans').textContent=FAQ[i][1]}));
+function chat(o){$('#chat').hidden=!o;$('#call').setAttribute('aria-expanded',o)}
+$('#call').addEventListener('click',()=>chat($('#chat').hidden));
+$('#chatX').addEventListener('click',()=>{chat(false);$('#call').focus()});
+
+q1Start();s1Start();showResult();
+</script>
+</body>
+</html>
