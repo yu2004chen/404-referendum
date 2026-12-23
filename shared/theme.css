@@ -108,3 +108,18 @@ img{display:block;max-width:100%}
 .rag-form svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rag-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @keyframes ragIn{from{transform:translateY(8px)}}
+
+/* ===== 往下箭頭與下一頁按鈕 ===== */
+.down{--dn:var(--ink);display:flex;align-items:center;gap:18px;width:fit-content;margin:56px auto 0;padding:8px 20px;border-radius:16px;color:var(--dn);font-weight:900;font-size:22px;text-decoration:none;white-space:nowrap}
+.down:hover{--dn:var(--ink);background:var(--butter-deep)}
+.down svg{display:block;width:64px;overflow:visible;animation:drop 1.2s steps(4) infinite}
+.down g{fill:var(--dn);animation:lit 1.2s steps(1) infinite}
+.down g:nth-child(2){animation-delay:.2s}.down g:nth-child(3){animation-delay:.4s}
+.topic .down:not(:hover),.result .down:not(:hover),.vote .down:not(:hover){--dn:var(--paper)}
+.downbar{padding:28px 20px;background:var(--butter)}.downbar .down{margin:0 auto}
+.nextgo{gap:14px;font-size:22px;font-weight:900;min-height:60px}
+.nextgo svg{width:26px;flex:none;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;animation:go 1.2s steps(4) infinite}
+@keyframes drop{50%{transform:translateY(8px)}}
+@keyframes lit{0%{fill:var(--dn)}34%{fill:#DDAA35}67%{fill:#A9BBB2}}
+@keyframes go{50%{transform:translateX(9px)}}
+@media(max-width:760px){.down{margin-top:40px;gap:12px;padding:6px 14px;font-size:20px}.down svg{width:48px}.nextgo{padding:8px 12px;font-size:20px}}

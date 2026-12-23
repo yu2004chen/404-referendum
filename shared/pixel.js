@@ -48,14 +48,27 @@
 /* ===== 全站頂端導覽列：<header class="sbar" data-page="0"></header> ===== */
 (function(){
   const PAGES=[
-    ['E.00','入口引導','p0',[['top','主視覺'],['doors','推開三扇門']]],
-    ['E.01','了解公投','p1',[['path','公投的成立路程'],['sim','投票模擬器'],['topic','主文白話解釋'],['points','公投七個重點'],['history','猜猜歷屆公投']]],
-    ['E.02','怎麼判斷','p2',[['quiz','第一關：公投常識'],['stance','第二關：聽聽兩邊'],['result','結果卡']]],
-    ['E.03','做出選擇','p3',[['vote','模擬投票'],['wall','讓票飛一會'],['ext','延伸資料']]]
+    ['E.00','主頁','p0',[['top','主視覺'],['doors','推開三扇門']]],
+    ['E.01','拆解與理解','p1',[['path','公投的成立路程'],['sim','投票模擬器'],['topic','主文白話解釋'],['points','第22案七個重點'],['history','猜猜歷屆公投']]],
+    ['E.02','小試身手','p2',[['quiz','第一關：公投常識'],['stance','第二關：選你的未來'],['result','結果卡']]],
+    ['E.03','看見與分享','p3',[['vote','模擬投票'],['wall','讓票飛一會'],['ext','延伸資料']]]
   ];
   const bar=document.querySelector('header.sbar');if(!bar)return;
   const cur=+bar.dataset.page,url=k=>window.PAGE_URL?window.PAGE_URL(k):`../${k}/code.html`,href=(i,id)=>(i===cur?'':url(PAGES[i][2]))+(id?'#'+id:(i===cur?'#top':''));
-  bar.innerHTML=`<div class="wrap"><a class="slogo" href="${href(0)}" aria-label="404 回到入口引導"><span class="t1">${window.pxSprite('postman')}</span><b>404</b><span class="t2">${window.pxSprite('postman')}</span></a><nav aria-label="全站頁面導覽"><ul>${PAGES.map((p,i)=>`<li><a class="sn" href="${href(i)}"${i===cur?' aria-current="page"':''}>${p[0]}${p[1]}</a><div class="sdd"><span>這一頁的活動</span>${p[3].map(([id,t])=>`<a href="${href(i,id)}">${t}</a>`).join('')}</div></li>`).join('')}</ul></nav></div>`;
+  bar.innerHTML=`<div class="wrap"><a class="slogo" href="${href(0)}" aria-label="404 回到主頁"><span class="t1">${window.pxSprite('postman')}</span><b>404</b><span class="t2">${window.pxSprite('postman')}</span></a><nav aria-label="全站頁面導覽"><ul>${PAGES.map((p,i)=>`<li><a class="sn" href="${href(i)}"${i===cur?' aria-current="page"':''}>${p[0]}${p[1]}</a><div class="sdd"><span>這一頁的活動</span>${p[3].map(([id,t])=>`<a href="${href(i,id)}">${t}</a>`).join('')}</div></li>`).join('')}</ul></nav></div>`;
+  /* 往下的像素大箭頭：每一部分結尾自動指向下一部分（首頁自己排版，只填圖） */
+  const V=y=>`<g transform="translate(0 ${y})">${[0,1,2,3,4,5,6].map(i=>`<rect x="${i}" y="${3-Math.abs(3-i)}" width="1.02" height="2.02"/>`).join('')}</g>`;
+  const ARROW=`<svg viewBox="0 0 7 11" shape-rendering="crispEdges" aria-hidden="true">${V(0)}${V(3)}${V(6)}</svg>`;
+  document.querySelectorAll('.down').forEach(a=>a.insertAdjacentHTML('afterbegin',ARROW));
+  if(cur)PAGES[cur][3].forEach(([id],i,list)=>{
+    const to=list[i+1],sec=document.getElementById(id);if(!to||!sec)return;
+    const html=`<a class="down" href="#${to[0]}">${ARROW}${to[1]}</a>`,box=sec.querySelector(':scope>.wrap');
+    if(box)box.insertAdjacentHTML('beforeend',html);else sec.insertAdjacentHTML('afterend',`<div class="downbar">${html}</div>`);
+  });
+  /* 下一頁按鈕：<a data-next></a>，名稱跟著上面的 PAGES 走 */
+  const nx=(cur+1)%PAGES.length;
+  document.querySelectorAll('[data-next]').forEach(a=>{a.classList.add('btn','nextgo');a.href=url(PAGES[nx][2]);
+    a.innerHTML=`下一頁 ${PAGES[nx][0]} ${PAGES[nx][1]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M13 4l8 8-8 8"/></svg>`});
 })();
 
 /* ===== 首頁主視覺：郵差用手比望遠鏡 ===== */

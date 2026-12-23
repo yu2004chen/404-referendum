@@ -8,73 +8,78 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="shared/theme.css">
 <style>
+/* 右側快速覽頁（和 p1 相同） */
+.toc{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;padding:10px 5px;border-radius:22px;background:rgba(255,254,250,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 20px rgba(29,68,56,.14)}
+.toc a{display:flex;align-items:center;justify-content:flex-end;min-height:40px;border-radius:14px;text-decoration:none;color:var(--ink-soft);white-space:nowrap}
+.toc i{width:14px;height:5px;margin:0 2px 0 auto;border-radius:9px;background:#A9BBB2;transition:.25s}
+.toc a[aria-current] i{width:20px;background:var(--ink)}
+.toc a[aria-current]{color:var(--ink);font-weight:700}
+.toc span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toc:hover,.toc:focus-within{padding:12px;background:rgba(255,254,250,.96)}
+.toc:hover span,.toc:focus-within span{position:static;clip-path:none;width:auto;height:auto;padding:4px 18px 4px 12px}
+.toc:hover a:hover{background:var(--butter)}
 /* 議題切換 */
-.hero .case{margin-bottom:28px;flex-wrap:wrap}
+:root{--nav:79px}
+html{scroll-padding-top:var(--nav)}
 .show2{min-width:0}
-.top{position:sticky;top:0;z-index:40;background:rgba(255,254,250,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:12px;padding-bottom:12px}
-.case{display:flex;align-items:center;gap:12px;white-space:nowrap}
-.num{width:44px;height:44px;border-radius:10px;background:var(--ink);color:var(--butter);display:grid;place-items:center;font-weight:900}
-.case select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D4438' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center;border:2px solid var(--line);border-radius:99px;padding:4px 40px 4px 18px;min-height:44px;font-weight:700;cursor:pointer}
-.status{padding:4px 14px;border-radius:99px;background:var(--butter);font-weight:700}
-.top nav{display:flex;gap:4px}
-.top nav a{padding:6px 16px;border-radius:99px;text-decoration:none;font-weight:700;white-space:nowrap;color:var(--ink-soft);transition:background .2s}
-.top nav a:hover{background:var(--butter)}
-.top nav a[aria-current]{background:var(--ink);color:var(--paper)}
+.show2 .scout{max-height:62svh}
+.case{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.case select{appearance:none;-webkit-appearance:none;min-height:60px;padding:8px 60px 8px 22px;border:3px solid var(--ink);border-radius:8px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='30' fill='%231D4438'%3E%3Cpath d='M10 0l10 13H0zM10 30L0 17h20z'/%3E%3C/svg%3E") no-repeat right 18px center;font-size:22px;font-weight:900;cursor:pointer;transition:background-color .2s}
+.case select:hover{background-color:var(--butter)}
+.poke{display:flex;align-items:center;gap:12px;font-weight:900;white-space:nowrap}
+.poke svg{width:72px;animation:poke 1.1s steps(3) infinite}
+@keyframes poke{50%{transform:translateX(-10px)}}
 /* 上半：網站名稱＋議題｜主視覺 */
-.hero{min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero{position:relative;min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:center;align-content:center;padding-top:20px;padding-bottom:112px}
 .title{display:inline-block}
 .crew{display:flex;width:min-content;min-width:100%;margin-bottom:-6px}
 .crew span{flex:1;display:grid;place-items:center}
-.crew .px{width:126px;animation:hop .7s var(--ease) both}
+.crew .px{width:min(100%,14svh);animation:hop .7s var(--ease) both}
 .crew span:nth-child(2) .px{animation-delay:.12s}.crew span:nth-child(3) .px{animation-delay:.24s}
 @keyframes hop{0%{transform:translateY(-60px);opacity:0}60%{transform:none;opacity:1}78%{transform:translateY(-12px)}}
-.slogan{font-size:clamp(28px,3vw,40px);font-weight:900;margin-top:12px}
-h1{font-size:clamp(92px,11.6vw,168px);line-height:1;white-space:nowrap;letter-spacing:-.02em}
-.mission{margin-top:28px;font-size:24px;line-height:1.6;max-width:22em;text-wrap:pretty}
-.issue{margin-top:32px;padding:22px 26px;border-radius:24px;background:var(--butter)}
+.slogan{font-size:clamp(26px,2.8vw,38px);font-weight:900;margin-top:6px}
+h1{font-size:min(11.6vw,20svh,160px);line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.title{margin-top:12px}
+.issue{margin-top:18px;padding:18px 24px;border-radius:24px;background:var(--butter)}
 .issue small{display:block;font-size:20px;color:var(--ink-soft)}
-.issue p{font-size:24px;font-weight:700;line-height:1.5;text-wrap:pretty}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.show{display:flex;gap:14px;height:clamp(380px,60vh,580px)}
-.panel{position:relative;flex:1 1 0;min-width:0;border-radius:28px;overflow:hidden;text-decoration:none;transition:flex-grow .6s var(--ease)}
-.panel:hover,.panel:focus-visible{flex-grow:1.9}
-.scene{position:absolute;inset:0;background-position:center;background-size:cover;display:grid;place-items:center}
-.agree{--c:var(--blue);--f:var(--blue);--t:var(--blue-tint)}
-.disagree{--c:var(--brick);--f:var(--brick);--t:var(--brick-tint)}
-.abstain{--c:var(--mustard);--f:var(--mustard-fill);--t:var(--mustard-tint)}
-.scene{background-color:var(--t)}
+@media(min-width:961px) and (max-width:1180px){.poke{gap:6px}.poke svg{width:48px}}
+.issue p{font-size:22px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.issue .think{margin-top:12px;padding-top:12px;border-top:2px dashed var(--ink-soft);font-weight:900}
+.think span{font-size:20px;font-weight:400;white-space:nowrap}
+/* 往下的大箭頭 */
+.down{position:absolute;left:50%;bottom:10px;margin:0;transform:translateX(-50%)}
+.agree{--c:var(--blue);--t:var(--blue-tint)}
+.disagree{--c:var(--brick);--t:var(--brick-tint)}
+.abstain{--c:var(--mustard);--t:var(--mustard-tint)}
+.scene{position:absolute;inset:0;background:var(--t) center/cover;display:grid;place-items:center}
 .scene .px{width:92%;max-width:270px}
-.pill{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:4px 18px;border-radius:99px;background:rgba(255,254,250,.82);backdrop-filter:blur(12px);font-weight:700;white-space:nowrap}
 /* 下半：三扇門 */
-.play{padding:96px 0 120px}
-.play h2{font-size:clamp(34px,4.2vw,56px);text-align:center}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1120px;margin:64px auto 0}
-.stage{position:relative;perspective:1400px;padding-bottom:112px;scroll-margin-top:110px}
-.door{position:relative;display:block;width:100%;aspect-ratio:618/1010;padding:0;border:0;background:var(--t);border-radius:999px 999px 20px 20px;cursor:pointer;text-align:left}
+.play{overflow-x:clip;min-height:calc(100svh - var(--nav));display:flex;padding:22px 0 20px}
+.play .wrap{width:100%;display:flex;flex-direction:column;justify-content:space-evenly;gap:20px}
+.doors{--h:clamp(250px,min(calc(100svh - 370px),38vw),480px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:1240px;margin:14px auto 0}
+.stage{position:relative;display:flex;justify-content:center;perspective:1400px}
+.door{position:relative;display:block;height:var(--h);aspect-ratio:618/1010;padding:0;border:0;background:var(--t);border-radius:999px 999px 12px 12px;cursor:pointer;text-align:left}
 .inside,.leaf{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
-.inside .scene{transform:scale(1.12);transition:transform 1s var(--ease)}
-.reveal{position:absolute;left:14px;right:14px;bottom:14px;padding:18px 20px;border-radius:16px;background:rgba(255,254,250,.95);opacity:0;transform:translateY(20px);transition:.45s var(--ease)}
-.reveal strong{display:block;font-size:22px;color:var(--c);line-height:1.35;margin-bottom:6px}
-.reveal span{display:block;line-height:1.55}
-.leaf{background:var(--f);transform-origin:left center;backface-visibility:hidden;transition:transform .8s var(--ease),visibility 0s;color:var(--paper)}
-.abstain .leaf{color:var(--ink)}
-.inset{position:absolute;inset:22px 22px 22px;border:3px solid currentColor;border-radius:999px 999px 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.mark{font-size:72px;line-height:1.1;font-weight:900}
-.name{font-size:40px;font-weight:900;line-height:1.2}
-.hint{font-size:20px}
-.knob{position:absolute;right:40px;top:58%;width:16px;height:16px;background:var(--butter);box-shadow:0 16px 0 var(--butter)}
-.abstain .knob{background:var(--ink);box-shadow:0 16px 0 var(--ink)}
-.door:hover .leaf{transform:rotateY(-14deg)}
-.door[aria-expanded=true] .leaf{transform:rotateY(-100deg);visibility:hidden;transition:transform .8s var(--ease),visibility 0s .8s}
-.door[aria-expanded=true] .scene{transform:none}
-.door[aria-expanded=true] .reveal{opacity:1;transform:none;transition-delay:.35s}
-.guard{position:absolute;left:50%;bottom:0;width:130px;margin-left:-65px;pointer-events:none}
-.stage.open .guard{animation:jump .5s var(--ease)}
+.inside{border:4px solid #1D1D22}
+.leaf{transform-origin:right center;backface-visibility:hidden;transition:transform .6s var(--ease),visibility 0s}
+.inset{position:absolute;inset:14px;border:3px dashed currentColor;border-radius:999px 999px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.mark{font-size:52px;line-height:1.1;font-weight:900}
+.name{font-size:34px;font-weight:900;line-height:1.2}
+.knob{position:absolute;left:26px;top:60%;width:12px;height:12px;background:var(--butter);box-shadow:0 12px 0 var(--butter)}
+/* 小人平常躲在門後，碰到門才探出來 */
+.guard{position:absolute;bottom:4px;left:6%;height:44%;aspect-ratio:28/22;pointer-events:none;transition:left .5s var(--ease)}
+.guard .px{height:100%;width:100%}
+.agree .guard .px,.disagree .guard .px{transform:scaleX(-1)}
+.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(52deg)}
+.door:hover .guard,.door:focus-visible .guard{left:-34%}
+.door[aria-expanded=true] .leaf{transform:rotateY(100deg);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+.door[aria-expanded=true] .guard{left:4%;animation:jump .5s var(--ease)}
 @keyframes jump{40%{transform:translateY(-16px)}}
-.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:88px;padding:36px 44px;border-radius:32px;background:var(--butter)}
-.next h3{font-size:28px;max-width:17em}
-.next .acts{margin:0}
+.go{position:absolute;right:calc(50% + var(--h)*.306 + 14px);top:38%;width:52px;animation:go 1.2s steps(4) infinite;pointer-events:none}
+.stage:hover .go{opacity:0}
+.bush{position:absolute;left:calc(50% + var(--h)*.306 - 34px);bottom:-6px;width:min(126px,17svh);pointer-events:none;z-index:1}
+.next{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:14px 16px 14px 28px;margin-right:84px;border-radius:24px;background:var(--butter)}
+.next h3{font-size:22px}
 footer{padding:32px 0 120px;color:var(--ink-soft)}
 /* 小郵差 */
 .helper{position:fixed;right:24px;bottom:24px;z-index:50}
@@ -87,22 +92,43 @@ footer{padding:32px 0 120px;color:var(--ink-soft)}
 .faq{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .faq button{border:2px solid var(--line);background:none;border-radius:99px;padding:4px 16px;min-height:44px;cursor:pointer;font-weight:700}
 .faq button:hover,.faq button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-@media(max-width:1180px){.top .wrap{flex-wrap:wrap}.top nav{overflow-x:auto;max-width:100%}html{scroll-padding-top:140px}}
 @media(max-width:960px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:48px;min-height:0;padding-top:40px}
-  .show{height:clamp(300px,60vw,480px)}
-  .doors{grid-template-columns:minmax(0,420px);justify-content:center;gap:56px}
+  :root{--nav:134px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:14px;padding-bottom:84px}
+  .show2{order:-1}.show2 .scout{max-height:23svh}
+  .crew{display:none}h1{font-size:min(25vw,12svh)}.title{margin-top:8px}
+  .go{display:none}
 }
-@media(max-width:700px){
-  .status{display:none}.show{gap:8px}.panel{border-radius:18px}.pill{padding:2px 12px;bottom:12px}
-  h1{font-size:27vw}.crew .px{width:25vw}.play{padding:64px 0}.next{padding:28px 24px}.next .btn{width:100%}.next .acts{width:100%}
+@media(max-width:760px){
+  .toc{display:none}
+  .case select{min-height:52px;font-size:20px;padding:4px 48px 4px 16px}.poke{gap:8px}.poke svg{width:48px}
+  .issue{padding:14px 18px;margin-top:12px}.issue p{font-size:20px}.think span{display:block}
+  
+  .doors{--h:min(46svh,300px);gap:26px;padding-left:14px}
+  .door{width:100%;aspect-ratio:auto}
+  .inset{inset:7px;border-width:2px}.mark{font-size:32px}.name{font-size:22px}.push{padding:6px 9px;font-size:16px}.knob{left:14px;width:8px;height:8px;box-shadow:0 8px 0 var(--butter)}
+  .guard{height:32%}.bush{left:auto;right:-20px;width:58px}
+  .next{flex-direction:column;align-items:stretch;padding:16px;margin-right:0}.next h3{font-size:20px}
 }
+@media(min-width:961px) and (max-height:799px){
+  .hero{padding-top:12px;padding-bottom:84px}.crew .px{width:min(100%,9svh)}h1{font-size:min(11.6vw,17svh)}
+  .title{margin-top:6px}.slogan{margin-top:0;font-size:28px}.issue{margin-top:10px;padding:12px 22px}.issue .think{margin-top:8px;padding-top:8px}
+  .down{bottom:4px;padding:4px 20px}.down svg{width:42px}
+}
+@media(max-width:760px){
+  .show2 .scout{max-height:15svh}h1{font-size:min(25vw,9svh)}.title{margin-top:4px}.slogan{margin-top:0}
+  .case{gap:4px 12px}.issue{margin-top:8px;padding:10px 16px}.issue .think{margin-top:6px;padding-top:6px}
+  .hero{gap:6px;padding-top:8px;padding-bottom:92px}.down{left:20px;transform:none}
+  .knob{display:none}.push{font-size:15px;padding:6px 7px;letter-spacing:0}
+  .play{padding-bottom:108px}.next{padding:0;background:none}.next h3{display:none}
+}
+/* 手機沒有滑鼠：小人直接在門口探頭 */
+@media(hover:none){.door:not([aria-expanded=true]) .leaf{transform:rotateY(38deg)}.door:not([aria-expanded=true]) .guard{left:-30%}}
 @media(prefers-reduced-motion:reduce){.door[aria-expanded=true] .leaf{transform:none}}
 /* ===== 像素 RPG 拱門與情境卡 ===== */
-.pxtalk{position:relative;display:table;margin:0 auto;padding:18px 28px;background:var(--paper);font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(24px,3vw,38px)!important;box-shadow:0 -5px 0 #1D1D22,0 5px 0 #1D1D22,-5px 0 0 #1D1D22,5px 0 0 #1D1D22,inset 0 -7px 0 #A9C6EA}
+.pxtalk{position:relative;display:table;margin:0 auto;padding:12px 26px;background:var(--paper);text-align:center;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(22px,2.7vw,34px)!important;box-shadow:0 -5px 0 #1D1D22,0 5px 0 #1D1D22,-5px 0 0 #1D1D22,5px 0 0 #1D1D22,inset 0 -7px 0 #A9C6EA}
 .pxtalk::after{content:"";position:absolute;left:44px;bottom:-26px;width:30px;height:20px;background:#1D1D22;clip-path:polygon(0 0,100% 0,40% 100%)}
 .stage .leaf{background:#1D1D22!important;color:var(--paper)!important}
-.stage .inset{border-style:dashed}
 .push{margin-top:10px;padding:6px 18px;background:var(--mustard-fill);color:#1D1D22;font:900 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;box-shadow:0 -3px 0 var(--paper),0 3px 0 var(--paper),-3px 0 0 var(--paper),3px 0 0 var(--paper)}
 .door:hover .push{background:var(--paper)}
 .fate{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:0;border:0;background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 -6px 0 #1D1D22,0 6px 0 #1D1D22,-6px 0 0 #1D1D22,6px 0 0 #1D1D22,12px 12px 0 rgba(0,0,0,.25)}
@@ -127,63 +153,64 @@ footer{padding:32px 0 120px;color:var(--ink-soft)}
 </head>
 <body>
 <header class="sbar" data-page="0"></header>
+<nav class="toc" id="toc" aria-label="本頁區塊"><a href="#top"><span>主視覺與議題</span><i></i></a><a href="#doors"><span>推開三扇門</span><i></i></a></nav>
 <main id="top">
-  <section class="wrap hero">
+  <section class="wrap hero" id="hero">
     <div>
       <div class="case">
-      <span class="num" id="num">22</span>
-      <select id="issue" aria-label="切換公投案">
-        <option value="2026-22">2026 第22案公投</option>
-        <option value="2025-21">2025 第21案公投</option>
-        <option value="2022-18">2022 18歲公民權</option>
-        <option value="2021-4">2021 四大公投</option>
-      </select>
-      <span class="status" id="status"></span>
-    </div>
+        <select id="issue" aria-label="切換公投案">
+          <option value="2026-22">2026 第22案公投</option>
+          <option value="2025-21">2025 第21案公投</option>
+          <option value="2022-18">2022 18歲公民權</option>
+          <option value="2021-4">2021 四大公投</option>
+        </select>
+        <span class="poke"><span data-art="hand"></span>點擊換議案！</span>
+      </div>
       <div class="title">
         <div class="crew"><span data-px="agree"></span><span data-px="disagree"></span><span data-px="abstain"></span></div>
         <h1>404</h1>
       </div>
       <p class="slogan">公投是你事！</p>
-      <p class="mission">讀懂公投在問什麼、投下去會怎樣，再用自己的話說出你的選擇。</p>
-      <div class="issue"><small>此次討論議題</small><p id="question"></p></div>
-      <div class="acts"><a class="btn solid" href="#doors">推開三扇門</a><a class="btn ghost" href="p1.html">先看公投規則</a></div>
+      <div class="issue"><small>此次討論議題・<span id="status"></span></small><p id="question"></p><p class="think">面對此題，你怎麼看？<span>（往下滑試試看吧！）</span></p></div>
     </div>
     <div class="show2" data-scout></div>
+    <a class="down" href="#doors">推開三扇門</a>
   </section>
   <section class="play" id="doors">
     <div class="wrap">
       <h2 class="pxtalk">推開任一座拱門，揭曉對應的未來情境</h2>
       <div class="doors">
         <div class="stage agree">
+          <span class="go" data-art="go"></span>
           <button type="button" class="door" data-door="agree" aria-expanded="false" aria-label="同意：推開這扇門">
             <span class="inside">
               <span class="scene" data-scene="agree"></span>
-              <span class="reveal"><strong data-tag="agree"></strong><span data-text="agree"></span></span>
             </span>
+            <span class="guard" data-px="agree"></span>
             <span class="leaf"><span class="inset"><span class="mark" aria-hidden="true">○</span><span class="name">同意</span><span class="push">Push</span></span><span class="knob"></span></span>
           </button>
-          <span class="guard" data-px="agree"></span>
+          <span class="bush" data-art="sprout"></span>
         </div>
         <div class="stage abstain">
+          <span class="go" data-art="go"></span>
           <button type="button" class="door" data-door="abstain" aria-expanded="false" aria-label="不投票：推開這扇門">
             <span class="inside">
               <span class="scene" data-scene="abstain"></span>
-              <span class="reveal"><strong data-tag="abstain"></strong><span data-text="abstain"></span></span>
             </span>
+            <span class="guard" data-px="abstain"></span>
             <span class="leaf"><span class="inset"><span class="mark" aria-hidden="true">—</span><span class="name">不投票</span><span class="push">Push</span></span><span class="knob"></span></span>
           </button>
-          <span class="guard" data-px="abstain"></span>
         </div>
         <div class="stage disagree">
+          <span class="go" data-art="go"></span>
           <button type="button" class="door" data-door="disagree" aria-expanded="false" aria-label="不同意：推開這扇門">
             <span class="inside">
               <span class="scene" data-scene="disagree"></span>
-              <span class="reveal"><strong data-tag="disagree"></strong><span data-text="disagree"></span></span>
             </span>
+            <span class="guard" data-px="disagree"></span>
             <span class="leaf"><span class="inset"><span class="mark" aria-hidden="true">✕</span><span class="name">不同意</span><span class="push">Push</span></span><span class="knob"></span></span>
           </button>
-          <span class="guard" data-px="disagree"></span>
+          <span class="bush" data-art="sun"></span>
         </div>
       </div>
       <dialog class="fate" id="fate" aria-labelledby="fT">
@@ -197,8 +224,8 @@ footer{padding:32px 0 120px;color:var(--ink-soft)}
         </div>
       </dialog>
       <div class="next">
-        <h3>看完三座拱門後，進一步了解公投規則與門檻試算</h3>
-        <div class="acts"><a class="btn ghost" href="p2.html">跳到理解題目</a><a class="btn solid" href="p1.html">前往了解公投</a></div>
+        <h3>看完三扇門，接著認識公投規則</h3>
+        <a class="solid" data-next></a>
       </div>
     </div>
   </section>
@@ -248,14 +275,25 @@ const FAQ={who:'年滿 18 歲的國民，在國內連續居住滿 6 個月（看
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let now=ISSUES['2026-22'];
+/* 像素小物：一個字元一格 */
+const PAL={k:'#1D1D22',w:'#FFFEFA',b:'#3F5F9E',g:'#3F7F5C',d:'#1F4F3E',l:'#8FBF6A',y:'#E8B62F',o:'#8A4B1E',c:'currentColor'};
+const pic=(rows,pal=PAL)=>{const w=Math.max(...rows.map(r=>r.length));return `<svg viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges" style="display:block" aria-hidden="true">${rows.map((r,y)=>[...r].map((c,x)=>pal[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c]}"/>`:'').join('')).join('')}</svg>`};
+const BUSH=['...dd..dgd...dd.....','.ddggddgggddgggdd...','dgglggdgglggdgglggd.','dggggdgggggggdggggdd','ddgdggglggdggglgggdd','.dddddddddddddddddd.'];
+const ART={
+ hand:pic(['.......kkkk.......','......kwwwwkk.bbb.','kkkkkkkwwwwwwkbbb.','kwwwwwwwwwwwwwbbb.','kkkkkkkkwwwwwwbbb.','.....kwwwwwwwwbbb.','.....kkkkwwwwwbbb.','......kwwwwwwkbbb.','......kkkkkkk.bbb.']),
+ go:pic(['.......k....','.......kk...','.......kkk..','kkkkkkkkkkk.','kkkkkkkkkkkk','kkkkkkkkkkk.','.......kkk..','.......kk...','.......k....']),
+ sprout:pic(['........l...........','.......lyl..........','........l.l.........','......l.lly.........','......ylll..........','.......ll...........',...BUSH]),
+ sun:pic(['...y................','..yoy.....y.........','.yoooy...yoy........','..yoy...yoooy.......','...y.....yoy........','...g..g...y.........','.g.g.g....g.........','..gg......g.........',...BUSH])
+};
+$$('[data-art]').forEach(e=>e.innerHTML=ART[e.dataset.art]);
+/* 門後的小人：問號移到左手邊，才不會被門擋住 */
+$$('.abstain .guard rect[fill="#8F6710"]').forEach(q=>q.setAttribute('x',q.getAttribute('x')-18));
 function setDoor(b,open){b.setAttribute('aria-expanded',open);b.parentNode.classList.toggle('open',open);
   const k=b.dataset.door,n=b.querySelector('.name').textContent;
   b.setAttribute('aria-label',open?`${n}：${now[k].join('。')} 再按一次關上`:`${n}：推開這扇門`)}
 function apply(key){
-  now=ISSUES[key];$('#num').textContent=now.num;$('#num').style.width=now.num.length>2?'auto':now.num==='修憲'?'60px':'';$('#num').style.padding=now.num.length>2?'0 10px':'';
-  $('#status').textContent=now.status;$('#question').textContent=now.q;
+  now=ISSUES[key];$('#status').textContent=now.status;$('#question').textContent=now.q;
   ['agree','disagree','abstain'].forEach(k=>{
-    $(`[data-tag=${k}]`).textContent=now[k][0];$(`[data-text=${k}]`).textContent=now[k][1];
     $$(`[data-scene=${k}]`).forEach(s=>{s.style.backgroundImage=now.art?`url(assets/${k}.jpg)`:'none';s.innerHTML=now.art?'':pxSprite(k)});
   });
   $$('.door').forEach(b=>setDoor(b,false));
@@ -282,6 +320,10 @@ $('#call').addEventListener('click',()=>chat($('#chat').hidden));
 $('#chatX').addEventListener('click',()=>{chat(false);$('#call').focus()});
 $$('[data-q]').forEach(b=>b.addEventListener('click',()=>{$$('[data-q]').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#ans').textContent=b.dataset.q==='topic'?now.topic:FAQ[b.dataset.q]}));
 apply($('#issue').value);
+/* 右側快速覽頁 */
+const toc=$$('#toc a');
+function mark(){const n=$('#doors').getBoundingClientRect().top<innerHeight*.45?1:0;toc.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',mark,{passive:true});mark();
 </script>
 <script src="shared/knowledge.js"></script>
 <script src="shared/postman.js"></script>

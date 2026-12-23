@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404：理解題目</title>
+<title>404：小試身手</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap">
 <link rel="stylesheet" href="shared/theme.css">
@@ -94,14 +94,24 @@ html{scroll-padding-top:84px}
 .done1 p{margin:8px 0 18px;color:var(--ink-soft)}
 
 /* 第二關：議題立場（兩個人各說一句） */
-.stance{background:var(--paper)}
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1040px;margin:48px auto 0}
+.stance{background:var(--paper);padding-top:28px}
+.stance .lead{max-width:none;margin-top:10px}.stance h2{font-size:clamp(32px,4vw,52px)}
+.stance .who{flex-direction:row;gap:14px;margin-top:24px}.stance .who .ring{flex:none;width:76px;height:76px}.stance .who .px{width:32px}.stance .who span{margin-top:0}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1040px;margin:22px auto 0}
 .side{display:flex;flex-direction:column;align-items:center}
-.say{position:relative;width:100%;min-height:200px;padding:28px 30px;border:3px solid var(--ink);border-radius:28px;background:var(--paper);text-align:left;font-size:22px;line-height:1.6;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.say{position:relative;width:100%;min-height:168px;padding:22px 28px;border:3px solid var(--ink);border-radius:28px;background:var(--paper);text-align:left;font-size:22px;line-height:1.6;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
 .say::after{content:"";position:absolute;bottom:-17px;left:50%;width:28px;height:28px;margin-left:-14px;background:inherit;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
 .say:hover:not(:disabled){background:var(--butter);transform:translateY(-3px)}
 .say:disabled{cursor:default}
-.say b{display:block;margin-bottom:8px;font-size:17px;color:var(--ink-soft)}
+.say{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.say>span{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-wrap:pretty}
+.say i{font-style:normal;font-size:17px;font-weight:900;line-height:1;padding:7px 10px;margin-top:3px;white-space:nowrap}
+.say .good{font-size:26px;font-weight:900;line-height:1.4}.say .good i{background:var(--ink);color:var(--butter)}
+.say .cost{font-size:21px;line-height:1.5;padding-top:16px;border-top:3px dashed var(--line)}.say .cost i{background:var(--butter-deep);color:var(--ink);margin-top:0}
+.say.pick .cost i{background:var(--paper)}.say.pick .cost{border-color:var(--ink)}
+.scene{max-width:1040px;margin:20px auto 0;padding:14px 28px;background:var(--butter);text-align:center}
+.scene p{font-size:18px;font-weight:700;color:var(--ink-soft)}
+.scene h3{margin-top:4px;font-size:clamp(26px,3vw,38px);font-weight:900;text-wrap:balance}
 .say.pick{background:var(--butter-deep)}
 .say.pro{border-color:var(--blue)}.say.con{border-color:var(--brick)}
 .say small{display:block;margin-top:12px;font-size:16px;color:var(--ink-soft)}
@@ -117,7 +127,7 @@ html{scroll-padding-top:84px}
 .digits.pro b{background:var(--blue)}.digits.con b{background:var(--brick)}
 .digits b.tick{animation:tick .4s var(--ease)}
 @keyframes tick{0%{transform:rotateX(90deg)}100%{transform:none}}
-.sfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:28px}
+.sfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:12px}
 .sfoot p{color:var(--ink-soft)}
 .note{max-width:46em;margin:28px auto 0;text-align:center;color:var(--ink-soft);font-size:17px}
 
@@ -166,10 +176,10 @@ footer{padding:0 0 120px;color:var(--ink-soft)}
   .bar nav{gap:10px;justify-content:space-between}.toc{display:none}.sec{padding:64px 0}
   .stage{grid-template-columns:1fr 1fr;gap:14px}.win{grid-column:1/-1;grid-row:1}.arrow{min-height:72px;flex-direction:row;justify-content:center}
   .arrow svg{width:30px;height:30px}.qbody{padding:26px 22px 28px;min-height:280px}
-  .duel{grid-template-columns:minmax(0,1fr);gap:28px}.side{flex-direction:row-reverse;align-items:flex-end;gap:12px}
-  .say{min-height:0;padding:20px;font-size:20px}.say::after{left:auto;right:-17px;bottom:30px;transform:rotate(-45deg)}
+  .duel{grid-template-columns:minmax(0,1fr);gap:28px}
+  .say{min-height:0;padding:20px;font-size:20px}.say .good{font-size:22px}.say .cost{font-size:20px}.say>span{gap:10px}
   .arrow br{display:none}.flipc{flex-wrap:wrap;gap:10px 12px}.flipc .lbl{font-size:17px}.digits b{width:34px;height:46px;font-size:26px}
-  .who{margin-top:0}.who .ring{width:76px;height:76px}.who .px{width:34px}.who span{font-size:16px}
+  .stance .who .ring{width:60px;height:60px}.stance .who .px{width:26px}.who span{font-size:18px}
   .cin{grid-template-columns:120px 1fr;padding:10px;gap:10px}.pic{min-height:130px}.pic .px{width:64px}.score em{font-size:32px}
   .info .big{font-size:40px}.info .side2{font-size:22px}.rank{font-size:22px}
 }
@@ -177,7 +187,7 @@ footer{padding:0 0 120px;color:var(--ink-soft)}
 </head>
 <body>
 <header class="sbar" data-page="2"></header>
-<nav class="toc" id="toc" aria-label="本頁區塊"><a href="#quiz"><span>第一關：公投常識</span><i></i></a><a href="#stance"><span>第二關：聽聽兩邊</span><i></i></a><a href="#result"><span>結果卡</span><i></i></a><a href="#next"><span>下一步</span><i></i></a></nav>
+<nav class="toc" id="toc" aria-label="本頁區塊"><a href="#quiz"><span>第一關：公投常識</span><i></i></a><a href="#stance"><span>第二關：選你的未來</span><i></i></a><a href="#result"><span>結果卡</span><i></i></a><a href="#next"><span>下一步</span><i></i></a></nav>
 <main id="top">
   <section class="sec quiz" id="quiz"><div class="wrap">
     <span class="tag">第一關</span>
@@ -200,23 +210,22 @@ footer{padding:0 0 120px;color:var(--ink-soft)}
       <p id="d1t"></p>
       <div class="tray"><div class="tbar"><i></i><i></i><i></i></div><div class="cgrid" id="cgrid"></div></div>
       <p class="fine2">點一張卡片翻面，看這題的詳解。法條出處：《公民投票法》，全國法規資料庫。</p>
-      <a class="btn solid" href="#stance">前往第二關</a>
     </div>
   </div></section>
 
   <section class="sec stance" id="stance"><div class="wrap">
     <span class="tag">第二關</span>
-    <h2>同一件事，兩種說法</h2>
-    <p class="lead">第 22 案的意見發表會上，正反雙方從同一個角度提出不同看法。一次 7 組，選你比較認同的那一句。7 組都選完，到結果卡才會揭曉你選的是哪一方。</p>
+    <h2>十年後，你想過哪一種生活？</h2>
+    <p class="lead">一共 7 回合，每次選一個你比較喜歡的未來。每個未來都有好處，也有代價。</p>
     <div id="s1">
-      <p class="note" id="sang" style="margin-top:32px;font-weight:700;color:var(--ink)"></p>
+      <div class="scene" aria-live="polite"><p id="sang"></p><h3 id="sq"></h3></div>
       <div class="duel">
-        <div class="side"><button class="say" id="sayL" type="button"></button><div class="who"><span class="ring" data-px="b"></span><span id="whoL">說法 A</span></div></div>
-        <div class="side"><button class="say" id="sayR" type="button"></button><div class="who"><span class="ring" data-px="d"></span><span id="whoR">說法 B</span></div></div>
+        <div class="side"><button class="say" id="sayL" type="button"></button><div class="who"><span class="ring" data-px="b"></span><span id="whoL">未來 A</span></div></div>
+        <div class="side"><button class="say" id="sayR" type="button"></button><div class="who"><span class="ring" data-px="d"></span><span id="whoR">未來 B</span></div></div>
       </div>
       <div class="sfoot"><p id="spos"></p><button class="btn solid" id="snext" type="button" hidden>下一組</button></div>
     </div>
-    <p class="note">說法摘自中選會第 22 案五場意見發表會，標示場次、發言人與時間。句中數字是發言人自己提出的，網站只轉述，沒有另外查證。</p>
+    <p class="note">這些未來是情境示意，由小組依第 22 案意見發表會上雙方的論點改寫，不是預測。選完 7 回合，結果卡會揭曉每個未來的依據和出處。</p>
   </div></section>
 
   <section class="sec result" id="result"><div class="wrap">
@@ -228,27 +237,27 @@ footer{padding:0 0 120px;color:var(--ink-soft)}
       <div class="card" id="card" aria-label="結果卡">
         <div class="cin">
           <div class="pic" id="pic"></div>
-          <div class="info"><span class="big">404</span><span class="case">公投第 22 案</span><span class="lean">這次選的論點比較靠近</span><span class="side2" id="cside"></span><span class="q2">你是否支持政府使用「核電」振興經濟，以廢除「非核家園」的能源政策？</span></div>
+          <div class="info"><span class="big">404</span><span class="case">公投第 22 案</span><span class="lean">這次選的未來比較靠近</span><span class="side2" id="cside"></span><span class="q2">你是否支持政府使用「核電」振興經濟，以廢除「非核家園」的能源政策？</span></div>
           <div class="score">答對題數<em id="cscore"></em></div>
           <div class="rank" id="crank"></div>
         </div>
       </div>
-      <div class="rev2" style="order:3"><h3>第二關揭曉：你選的是哪一方？</h3>
-        <div class="flipc" aria-live="polite"><span class="lbl">同意方論點</span><span class="digits pro" id="cPro"><b>0</b><b>0</b></span><span class="digits con" id="cCon"><b>0</b><b>0</b></span><span class="lbl">不同意方論點</span></div>
+      <div class="rev2" style="order:3"><h3>第二關揭曉：你選的未來是哪一方的？</h3>
+        <div class="flipc" aria-live="polite"><span class="lbl">同意方的未來</span><span class="digits pro" id="cPro"><b>0</b><b>0</b></span><span class="digits con" id="cCon"><b>0</b><b>0</b></span><span class="lbl">不同意方的未來</span></div>
         <ol class="slist" id="slist"></ol></div>
       <div class="talk2">
         <h3 id="rlv"></h3>
         <p class="line" id="rline"></p>
         <span class="bub2" id="rbub"></span>
-        <div class="acts"><button class="btn gold" id="again" type="button">我要雪恥 再測一次</button><a class="btn" href="p3.html">前往最終選擇</a></div>
+        <div class="acts"><button class="btn gold" id="again" type="button">我要雪恥 再測一次</button><a data-next></a></div>
         <div class="share" aria-label="分享結果"><button type="button" data-s="sys">分享…</button><button type="button" data-s="ig">Instagram</button><button type="button" data-s="fb">Facebook</button><button type="button" data-s="th">Threads</button><button type="button" data-s="sc">Snapchat</button><button type="button" data-s="dl">下載結果圖</button></div>
         <p class="smsg" id="smsg" role="status"></p>
-        <p class="fine2">結果卡只顯示你這次選的論點比較靠近哪一方，不代表投票建議。作答紀錄只存在這個頁面，不會上傳。</p>
+        <p class="fine2">結果卡只顯示你這次選的未來比較靠近哪一方，不代表投票建議。論點和數字是發言人在發表會上提出的，本站只轉述，沒有另外查證。作答紀錄只存在這個頁面，不會上傳。</p>
       </div>
     </div>
   </div></section>
 
-  <div class="wrap next" id="next"><h3>兩邊的理由都聽過了，接下來做出你的選擇</h3><div><a class="btn ghost" href="p1.html">重看公投規則</a><a class="btn solid" href="p3.html">前往最終選擇</a></div></div>
+  <div class="wrap next" id="next"><h3>兩種未來都看過了，接下來做出你的選擇</h3><div><a class="solid" data-next></a></div></div>
 </main>
 <footer><div class="wrap">404｜理性公投組課堂作品，非官方網站。投票資訊以中央選舉委員會公告為準。</div></footer>
 <div class="helper">
@@ -286,23 +295,19 @@ const QUIZ=[
  [2,'重大政策的公投通過後，行政機關 2 年內不得變更公投決定的施政內容。',true,'這是公投通過後的約束力。','第 30 條'],
  [2,'重大政策的公投通過後，主管機關沒有照做，公投法裡有專門處罰這種情況的罰則。',false,'第 30 條只規定要做「必要處置」，罰則章（第 33–46 條）沒有處罰這種情況的條文。','第 30、33–46 條']
 ];
-/* 議題立場：[角度, 同意方說法, 出處, 不同意方說法, 出處] */
+/* 第二關：[角度, 生活場景, 同意方的未來[好處,代價], 不同意方的未來[好處,代價], 同意方論點, 出處, 不同意方論點, 出處]
+   未來是小組依論點改寫的情境示意：一方的好處來自自己的論點，代價來自對方的論點。 */
 const STANCE=[
- ['AI 用電','AI 和半導體需要全天不斷電的穩定電力，太陽能和風電做不到。','第 1 場｜牛煦庭｜00:11:25','經濟部估算 2035 年夜間尖峰需求 47.9 GW，就算不算核能，供電能力也有 59 GW。','第 1 場｜陳培瑜｜00:18:01'],
- ['時程','AI 廠 1.5 到 3 年就蓋好，核電重啟最快 1 年半，比蓋新電網來得及。','第 2 場｜陳忠順｜00:05:19','再運轉要依法審查設備老化和腐蝕，安全驗證不能用投票取代。','第 2 場｜賴建信｜00:38:51'],
- ['夜間供電','太陽下山後光電幾乎歸零，夜間備轉容量率還下修到 7%，供電很吃緊。','第 4 場｜洪玉祥｜00:08:00','近三年核電機組陸續停機，備轉容量率沒有一天低於 6%。','第 2 場｜賴建信｜00:18:18'],
- ['發電成本','核電每度約 1.4 到 1.5 元，比風電和光電的收購價便宜很多。','第 1 場｜牛煦庭｜00:04:51','澳洲研究估計 SMR 每度約 7 到 13 元，比再生能源還貴。','第 5 場｜鄧宇佑｜00:31:00'],
- ['重啟成本','重啟核電每年可以少買天然氣，估計省下約 2,400 億元。','第 5 場｜黃士修｜00:30:00','和核三同型的美國魔鬼谷電廠，為了延役花了約 3,892 億台幣更新設備。','第 4 場｜王守成｜00:35:00'],
- ['經濟','工業電價連續調漲，成本最後轉嫁到中小企業和民生物價。','第 1 場｜牛煦庭｜00:07:11','核電機組停機後，台灣 GDP 成長率仍到 8.76%，看不出核電和經濟成長的關係。','第 2 場｜賴建信｜00:14:53'],
- ['地震','台灣到處都有斷層，核安的關鍵是耐震設計和補強。','第 3 場｜黃士修｜00:13:51','官方鑽探顯示，幾座核電廠都有斷層貫穿或在附近。','第 4 場｜王守成｜00:14:00'],
- ['國際經驗','美國超過 90 座機組獲准延役到 60 年甚至 80 年，日本也重啟了核電廠。','第 4 場｜洪玉祥｜00:36:00','芬蘭花了四十多年凝聚共識，原則是沒有處置方案就不設電廠。','第 3 場｜沈佩玲｜00:23:56'],
- ['核廢料','核廢料體積小、固體封存並全天監控，芬蘭的最終處置場已經啟用。','第 1 場｜牛煦庭｜00:30:34','台灣低階核廢沒有最終處置場，高階處置也還沒立法。','第 5 場｜鄧宇佑｜00:23:00'],
- ['減碳','台灣電力約八成五來自火力，排碳係數沒有達標，排除核電會讓減碳更難。','第 2 場｜陳忠順｜00:08:07','去年全球新增的發電裝置，再生能源約 800 GW，核能只有約 3 GW。','第 1 場｜陳培瑜｜00:43:25'],
- ['科技大廠','微軟、亞馬遜、Google 等科技大廠都在採購核電。','第 4 場｜洪玉祥｜00:11:00','Google 簽的能源合約裡，約 97% 是再生能源，核電只占約 3%。','第 5 場｜鄧宇佑｜00:18:00'],
- ['國際標準','國際趨勢從 RE100 走向包含核能的 24/7 全時無碳電力（CFE）。','第 1 場｜牛煦庭｜00:12:31','台積電承諾的是 RE100，而 RE100 不把核能算進去。','第 4 場｜王守成｜00:31:00'],
- ['能源安全','天然氣存量只有 7 到 14 天，一旦被海上封鎖就會缺電；核燃料可以存好幾年。','第 1 場｜牛煦庭｜00:33:56','戰爭時核電廠的冷卻、輸電線路和人員到班都有風險，核電廠不是行動電源。','第 3 場｜沈佩玲｜00:44:24'],
- ['空氣品質','不用核電，就得靠大量火力發電，空污影響健康。','第 1 場｜牛煦庭｜00:28:31','近八年燃煤用量降到新低，空污排放減少約八成。','第 1 場｜陳培瑜｜00:42:24'],
- ['公投本身','2018 年「以核養綠」公投已經通過，應該再用公投直接表達民意。','第 3 場｜黃士修｜00:02:09','主文沒有寫清楚要重啟哪座電廠、蓋在哪裡、花多少錢，通過後仍要回到立法院處理。','第 5 場｜鄧宇佑｜00:34:00']
+ ["夜間用電", "夏天晚上，全家都在吹冷氣", ["電一整晚都很穩", "多花的錢，可能是白花的"], ["不用多花錢，電也夠用", "天黑又沒風時，電會比較緊"], "太陽下山後，太陽能發電幾乎歸零，晚上供電吃緊。", "第 4 場｜洪毓祥｜00:08:00", "近三年核電機組陸續停機，備用的電沒有一天低於 6%。", "第 2 場｜賴建信｜00:18:18"],
+ ["電費", "你打開這個月的電費單", ["每一度電比較便宜", "要先花一大筆錢整修設備"], ["省下一大筆整修費", "每一度電比較貴"], "核電每度約 1.4 到 1.5 元，比風電和太陽能便宜。", "第 1 場｜牛煦庭｜00:04:51", "和核三同型的美國電廠，為了延長使用花了約 3,892 億台幣。", "第 4 場｜王守誠｜00:35:00"],
+ ["工作機會", "大公司正在挑地方蓋新工廠", ["全天都有穩定的電，工廠敢來", "有些國外客戶的用電標準達不到"], ["用的電符合國外客戶的標準", "電時多時少，工廠會擔心"], "AI 和半導體工廠需要全天不斷電，太陽能和風電做不到。", "第 1 場｜牛煦庭｜00:11:25", "台積電承諾使用 100% 再生能源（RE100），核電不算在內。", "第 4 場｜王守誠｜00:31:00"],
+ ["等待時間", "新工廠蓋好了，就等電來", ["兩三年內，電就補上了", "安全檢查的時間會很趕"], ["每一關安全檢查都慢慢做完", "工廠可能要多等幾年"], "AI 工廠 1.5 到 3 年就蓋好，核電重啟最快 1 年半，趕得上。", "第 2 場｜陳中舜｜00:05:19", "設備老化和腐蝕要依法檢查，不能用投票取代。", "第 2 場｜賴建信｜00:38:51"],
+ ["地震", "半夜，突然來了一場大地震", ["電廠加強過耐震，照常供電", "電廠離斷層近，住附近會擔心"], ["斷層旁少了電廠，住得比較安心", "能用的電廠變少了"], "台灣到處都有斷層，重點是耐震設計和補強。", "第 3 場｜黃士修｜00:13:51", "官方鑽探顯示，幾座核電廠底下或附近都有斷層。", "第 4 場｜王守誠｜00:14:00"],
+ ["留給下一代", "你的小孩問：你們留下了什麼？", ["發電的垃圾很少，都封好看管", "要看管很久，還沒決定放哪裡"], ["沒有多留要長期看管的垃圾", "發電的廢氣，大家一起吸"], "核廢料體積小、封存後全天監控；火力發電的廢氣直接排到空氣裡。", "第 1 場｜牛煦庭｜00:30:34", "台灣的核廢料還沒有最終存放的地方。", "第 5 場｜鄧宇佑｜00:23:00"],
+ ["國際危機", "海上被封鎖，船都進不來", ["燃料存了好幾年，電還撐得住", "電廠如果被打到，很難收拾"], ["不用怕電廠被打到，收拾不了", "燃料只夠用一到兩週"], "天然氣只能存 7 到 14 天，核燃料可以存好幾年。", "第 1 場｜牛煦庭｜00:33:56", "戰爭時，核電廠的冷卻、電線和人員上班都有風險。", "第 3 場｜沈佩玲｜00:44:24"],
+ ["空氣", "早上起床，你打開窗戶", ["發電少燒很多東西，空氣更好", "空氣本來就在變好，差別可能不大"], ["不用大改變，空氣也慢慢變好", "晚上還是要燒很多燃料來發電"], "不用核電，就要靠大量火力發電，空污影響健康。", "第 1 場｜牛煦庭｜00:28:31", "燃煤用量降到新低，近八年空污排放減少約八成。", "第 1 場｜陳培瑜｜00:42:24"],
+ ["出國做生意", "你公司的產品要賣到歐洲", ["發電排碳少，少繳一筆碳費", "和全球多數新電廠走不同的路"], ["跟上全球蓋最多的發電方式", "減碳比較慢，可能要多繳碳費"], "歐盟開始收碳關稅，台灣八成五的電來自火力，出口會吃虧。", "第 1 場｜牛煦庭｜00:12:31", "去年全球新增的發電設備，再生能源約 800 GW，核能約 3 GW。", "第 1 場｜陳培瑜｜00:43:25"],
+ ["住家附近", "你家附近，要蓋發電設備了", ["不用砍很多樹、佔很多農地", "可能有一座大電廠蓋在你家旁邊"], ["不用住在大電廠旁邊", "山坡、農地會多出很多發電設備"], "為了蓋太陽能，有些地方砍了樹、用了農地。", "第 1 場｜牛煦庭｜00:31:37", "民調中，52% 的人反對把小型核電廠蓋在自家附近。", "第 3 場｜沈佩玲｜00:18:02"]
 ];
 /* 等級：[最少答對題數, 名稱, 台詞, 泡泡, 小人配件] */
 const LEVELS=[
@@ -311,7 +316,7 @@ const LEVELS=[
  [4,'LV.3 公投小老師','已經可以當小老師啦～我超強♪( ´θ｀)ノ','我要當老師！','teacher'],
  [6,'LV.4 公投小博士','公投知識就沒有我不知道的 (≧∇≦) 我是最強的！','博士學位輕輕鬆鬆 get！','doctor']
 ];
-const FAQ=[['題目從哪裡來？','第一關對照《公民投票法》條文；第二關摘自中選會第 22 案五場意見發表會，每句都標了場次和發言人。'],['結果卡會告訴我該投什麼嗎？','不會。結果卡只顯示你這次選的論點比較靠近哪一方，投票還是由你自己決定。'],['可以再玩一次嗎？','可以。按「我要雪恥 再測一次」，會重新抽題目。']];
+const FAQ=[['題目從哪裡來？','第一關對照《公民投票法》條文；第二關的未來是情境示意，依第 22 案意見發表會上雙方的論點改寫，結果卡會附上原本的論點、場次和發言人。'],['結果卡會告訴我該投什麼嗎？','不會。結果卡只顯示你這次選的未來比較靠近哪一方，投票還是由你自己決定。'],['可以再玩一次嗎？','可以。按「我要雪恥 再測一次」，會重新抽題目。']];
 /* ===== 內容設定結束 ===== */
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -375,20 +380,20 @@ function setDigits(el,n){const s=String(n).padStart(2,'0');[...el.children].forE
 function s1Start(){ss=shuffle(STANCE).slice(0,7);proLeft=ss.map(()=>Math.random()<.5);si=0;pro=0;con=0;picks=[];s1Show()}
 function s1Show(){
   const s=ss[si],pl=proLeft[si];
-  $('#sang').textContent=`第 ${si+1} / 7 組｜角度：${s[0]}`;
+  $('#sang').textContent=`第 ${si+1} / 7 回合｜${s[0]}`;$('#sq').textContent=s[1];
   [['#sayL','#whoL',pl],['#sayR','#whoR',!pl]].forEach(([b,w,isPro],k)=>{
     const el=$(b);el.disabled=false;el.className='say';el.dataset.pro=isPro?1:0;
-    el.innerHTML=`<b>說法 ${k?'B':'A'}</b>${isPro?s[1]:s[3]}`;$(w).textContent=`說法 ${k?'B':'A'}`;$(w).className='';
+    const f=isPro?s[2]:s[3];el.innerHTML=`<span class="good"><i>好處</i>${f[0]}</span><span class="cost"><i>代價</i>${f[1]}</span>`;$(w).textContent=`未來 ${k?'B':'A'}`;$(w).className='';
   });
-  $('#snext').hidden=true;$('#spos').textContent='點一句你比較認同的說法';
+  $('#snext').hidden=true;$('#spos').textContent='點一個你比較喜歡的未來';
 }
 let picks=[];
 function s1Pick(btn){
   if(btn.disabled)return;
   $('#sayL').disabled=$('#sayR').disabled=true;btn.classList.add('pick');
   const isPro=btn.dataset.pro==='1';picks[si]=isPro;if(isPro)pro++;else con++;
-  $('#spos').textContent=`已選 ${si+1} / 7 組`;
-  setTimeout(()=>{if(si<6){si++;s1Show()}else{q2Done=true;$('#spos').textContent='第二關完成！到結果卡揭曉你選的是哪一方。';$('#snext').textContent='看結果卡';$('#snext').hidden=false;showResult()}},450);
+  $('#spos').textContent=`已選 ${si+1} / 7 回合`;
+  setTimeout(()=>{if(si<6){si++;s1Show()}else{q2Done=true;$('#spos').textContent='第二關完成！到結果卡看看你選的是哪一方的未來。';$('#snext').textContent='看結果卡';$('#snext').hidden=false;showResult()}},450);
 }
 $('#sayL').addEventListener('click',e=>s1Pick(e.currentTarget));
 $('#sayR').addEventListener('click',e=>s1Pick(e.currentTarget));
@@ -405,7 +410,8 @@ function showResult(){
   $('#cscore').textContent=`${right}/6`;$('#crank').textContent=LVnow[1].replace(/^LV\.\d /,'');
   $('#cside').textContent=pro===con?'兩邊一樣多':pro>con?'同意方':'不同意方';
   setDigits($('#cPro'),pro);setDigits($('#cCon'),con);
-  $('#slist').innerHTML=ss.map((x,i)=>`<li><b class="${picks[i]?'pro':'con'}">${picks[i]?'同意方':'不同意方'}</b>｜${x[0]}<br>${picks[i]?x[1]:x[3]}<small>${picks[i]?x[2]:x[4]}</small></li>`).join('');
+  $('#slist').innerHTML=ss.map((x,i)=>{const y=picks[i],f=y?x[2]:x[3],g=y?[4,5]:[6,7],c=y?[6,7]:[4,5];
+    return `<li><b class="${y?'pro':'con'}">${y?'同意方':'不同意方'}</b>｜${x[0]}<br>${f[0]}<small>好處的依據：${x[g[0]]}（${x[g[1]]}）</small><small>代價的依據：${x[c[0]]}（${x[c[1]]}）</small></li>`}).join('');
   $('#rlv').textContent=LVnow[1];$('#rline').textContent=`「${LVnow[2]}」`;$('#rbub').textContent=LVnow[3];
   $('#again').hidden=false;$('#smsg').textContent='';
 }
@@ -426,14 +432,14 @@ async function drawCard(){
   g.imageSmoothingEnabled=false;try{g.drawImage(img,220,250,240,330)}catch(e){}
   g.fillStyle='#2F6B4F';g.textAlign='center';g.font=`900 150px ${F}`;g.fillText('404',740,360);
   g.font=`700 40px ${F}`;g.fillText('公投第 22 案',740,430);
-  g.fillStyle='#4F6B61';g.font=`700 34px ${F}`;g.fillText('這次選的論點比較靠近',740,510);
+  g.fillStyle='#4F6B61';g.font=`700 34px ${F}`;g.fillText('這次選的未來比較靠近',740,510);
   g.fillStyle='#1D4438';g.font=`900 64px ${F}`;g.fillText($('#cside').textContent,740,590);
   g.font=`900 44px ${F}`;g.fillText('答對題數',340,700);g.font=`900 110px ${F}`;g.fillText(`${right}/6`,340,820);
   g.fillStyle='#2F6B4F';g.beginPath();g.roundRect(160,900,760,130,24);g.fill();
   g.fillStyle='#F4E9C8';g.font=`900 64px ${F}`;g.fillText(LVnow[1],540,988);
   g.fillStyle='#1D4438';g.font=`700 34px ${F}`;g.fillText(LVnow[3],540,1110);
   g.fillStyle='#FBF1C7';g.font=`900 54px ${F}`;g.fillText('404｜公投是你事！',540,100);
-  g.font=`400 30px ${F}`;g.fillText('只顯示論點傾向，不代表投票建議',540,1280);
+  g.font=`400 30px ${F}`;g.fillText('只顯示傾向，不代表投票建議',540,1280);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 const say=t=>$('#smsg').textContent=t;
