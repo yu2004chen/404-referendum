@@ -77,3 +77,34 @@ img{display:block;max-width:100%}
 @keyframes scGl{0%,60%{opacity:0;translate:-4px 4px}80%{opacity:1}100%{opacity:0;translate:4px -4px}}
 @keyframes scFold{50%{translate:0 -1px}}
 @media(prefers-reduced-motion:reduce){.scout *{animation:none!important}}
+/* ===== 小郵差問答 ===== */
+.chat.rag{width:min(460px,calc(100vw - 40px));max-height:calc(100dvh - 140px);display:flex;flex-direction:column;padding:22px 0 0;overflow:hidden}
+.chat.rag[hidden]{display:none}
+.rag header{padding:0 24px}
+.rag-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 24px 20px;scrollbar-color:#A9BBB2 transparent}
+.rag-body [hidden]{display:none}
+.rag-q{width:fit-content;max-width:88%;margin:4px 0 18px auto;padding:10px 18px;border-radius:22px 22px 6px 22px;background:var(--butter);font-weight:700;overflow-wrap:anywhere}
+.rag-a{white-space:pre-line;overflow-wrap:anywhere;animation:ragIn .4s var(--ease)}
+.rag-wait{display:flex;align-items:center;gap:14px;color:var(--ink-soft)}
+.rag-wait .px{width:32px;flex:none}
+.rag-src{margin-top:20px;padding-top:16px;border-top:2px solid var(--line);animation:ragIn .4s .08s var(--ease) backwards}
+.rag-src h3{font-size:20px}
+.rag-src ol{list-style:none;counter-reset:s;margin:10px 0 0;padding:0;display:grid;gap:14px}
+.rag-src li{counter-increment:s;position:relative;padding-left:42px;overflow-wrap:anywhere;line-height:1.5}
+.rag-src li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700;line-height:28px;text-align:center}
+.rag-src a{font-weight:700;text-underline-offset:5px}
+.rag-src a:hover{background:var(--butter)}
+.rag-src p{color:var(--ink-soft);font-size:18px}
+.rag-page{margin-left:8px;font-size:18px;color:var(--ink-soft)}
+.rag-retry{margin-top:14px;min-height:44px;padding:4px 20px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700;cursor:pointer}
+.rag-retry:hover{background:var(--ink);color:var(--paper)}
+.rag-form{display:flex;gap:10px;padding:16px 24px 20px;border-top:2px solid var(--line)}
+.rag-form input{flex:1;min-width:0;min-height:52px;padding:8px 20px;border:2px solid var(--ink-soft);border-radius:99px;background:#fff;font:inherit;color:inherit;caret-color:var(--brick)}
+.rag-form input::placeholder{color:#66726C}
+.rag-form input:focus-visible{outline-offset:1px}
+.rag-form button{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.rag-form button:hover{background:#2C6553}
+.rag-form button:disabled{background:var(--line);color:var(--ink-soft);cursor:not-allowed}
+.rag-form svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rag-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes ragIn{from{transform:translateY(8px)}}

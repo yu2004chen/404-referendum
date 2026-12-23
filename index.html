@@ -283,5 +283,7 @@ $('#chatX').addEventListener('click',()=>{chat(false);$('#call').focus()});
 $$('[data-q]').forEach(b=>b.addEventListener('click',()=>{$$('[data-q]').forEach(o=>o.setAttribute('aria-pressed',o===b));$('#ans').textContent=b.dataset.q==='topic'?now.topic:FAQ[b.dataset.q]}));
 apply($('#issue').value);
 </script>
+<script src="shared/knowledge.js"></script>
+<script src="shared/postman.js"></script>
 </body>
 </html>
